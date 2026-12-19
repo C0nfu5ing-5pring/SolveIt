@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { handleAuthError } from "../../lib/handleAuthError";
 import Avatar from "../../components/Avatar";
 import AvatarBuilder from "../../components/AvatarBuilder";
+import { redirect } from "next/navigation";
 
 const page = () => {
   const [user, setUser] = useState(null);
@@ -280,6 +281,7 @@ const page = () => {
       toast(<CustomToast msg="Couldn't reach server :(" />);
     } finally {
       setDeletePaperId(null);
+      redirect("/browse");
     }
   };
 
