@@ -200,10 +200,37 @@ const countries = {
       "Economics",
     ],
   },
+  "Rest of the World": {
+    examOptions: [
+      "IGCSE (Cambridge)",
+      "Cambridge O-Levels",
+      "Cambridge AS & A-Levels",
+      "Edexcel International (IGCSE / A-Levels)",
+      "IB MYP",
+      "IB Diploma",
+      "French Baccalauréat",
+      "German Abitur",
+      "Other",
+    ],
+    stateTrigger: null,
+    stateOptions: [],
+    classOptions: ["9", "10", "11", "12"],
+    subjectOptions: [
+      "Mathematics",
+      "Biology",
+      "Chemistry",
+      "Physics",
+      "English",
+      "History",
+      "Geography",
+      "Economics",
+      "Computer Science",
+      "Business Studies",
+      "Psychology",
+      "Second Language",
+    ],
+  },
 };
-
-const types = ["Subjective", "Objective"];
-
 export default function UploadPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -213,7 +240,6 @@ export default function UploadPage() {
   const [examName, setExamName] = useState("");
   const [country, setCountry] = useState("");
   const [state, setState] = useState("");
-  const [year, setYear] = useState("");
   const [file, setFile] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -251,7 +277,6 @@ export default function UploadPage() {
     formData.append("exam_name", examName);
     formData.append("country", country);
     formData.append("state", state);
-    formData.append("year", year);
     formData.append("file", file);
 
     try {
@@ -325,10 +350,6 @@ export default function UploadPage() {
 
   const handleOnStateChange = (e) => {
     setState(e.target.value);
-  };
-
-  const handleOnYearChange = (e) => {
-    setYear(e.target.value);
   };
 
   const handleOnFileChange = (e) => {
@@ -515,54 +536,6 @@ export default function UploadPage() {
                           </option>
                         ))}
                       </select>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-1">
-                    <label
-                      htmlFor="type"
-                      className="text-sm md:text-base lg:text-lg"
-                    >
-                      Type
-                    </label>
-                    <div className="sketchy-border pr-3">
-                      <select
-                        id="type"
-                        value={type}
-                        onChange={handleOnTypeChange}
-                        className="text-sm md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
-                        required
-                      >
-                        <option value="">Select Type</option>
-                        {types.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-1">
-                    <label
-                      htmlFor="year"
-                      className="text-sm md:text-base lg:text-lg"
-                    >
-                      Year
-                    </label>
-                    <div className="sketchy-border pr-3">
-                      <input
-                        id="year"
-                        type="number"
-                        placeholder="Enter Year"
-                        value={year}
-                        min={2000}
-                        max={new Date().getFullYear()}
-                        step={1}
-                        onChange={handleOnYearChange}
-                        className="text-sm md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
-                        required
-                      />
                     </div>
                   </div>
                 </>
