@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import CustomToast from "../../../components/CustomToast.jsx";
 import Image from "next/image.js";
 import notFound from "../../../public/images/404.png";
+import pdfimage from "../../../public/images/pdfimage.png";
 import { handleAuthError } from "../../../lib/handleAuthError.js";
 
 export default function PaperPage() {
@@ -123,7 +124,7 @@ export default function PaperPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open PDF
+            <img src={pdfimage} alt="PDF Logo" className="h-full w-full" />
           </a>
         ) : (
           <iframe
