@@ -5,14 +5,21 @@ import papersRoutes from "./routes/paper.routes.js";
 import reportsRoutes from "./routes/reports.routes.js";
 
 const app = express();
+const allowed = ["http://localhost:3000", "https://solve-it-nine.vercel.app"];
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "http://127.0.0.1:3000",
-      "https://solve-it-nine.vercel.app",
-    ],
+    origin: (origin, cb) => {
+      if (
+        !origin ||
+        allowed.includes(origin) ||
+        /^http:\/\/192\.168\.\d+\.\d+:3000$/.test(origin)
+      ) {
+        return cb(null, true);
+      }
+      cb(new Error("CORS doesn't allow the people with likes of you!"));
+    },
+    credentials: true,
   }),
 );
 
