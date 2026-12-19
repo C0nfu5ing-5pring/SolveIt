@@ -583,7 +583,7 @@ export default function UploadPage() {
                       Drag and drop here or click to select file
                     </p>
                     <p className="text-xs md:text-sm lg:text-base text-gray-500">
-                      Max file size - 50MB
+                      Max file size - 10MB
                     </p>
                   </>
                 )}
