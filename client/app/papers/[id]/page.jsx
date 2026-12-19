@@ -124,7 +124,11 @@ export default function PaperPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src={pdfimage} alt="PDF Logo" className="h-full w-full" />
+            <div className="h-full w-full flex justify-center items-center">
+              <p className="text-4xl md:text-6xl lg:text-7xl">
+                Click here to open the PDF!
+              </p>
+            </div>
           </a>
         ) : (
           <iframe
