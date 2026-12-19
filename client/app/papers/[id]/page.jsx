@@ -144,12 +144,6 @@ export default function PaperPage() {
               {paper.state}
             </p>
           )}
-          <p className="text-2xl sketchy-border px-2 rounded-full whitespace-nowrap">
-            {paper.type}
-          </p>
-          <p className="text-2xl sketchy-border px-2 rounded-full whitespace-nowrap">
-            {paper.year}
-          </p>
         </div>
 
         <hr className="sketchy-divider" />

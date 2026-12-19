@@ -17,7 +17,6 @@ export default function BrowsePage() {
   const [classFilter, setClassFilter] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
   const [examFilter, setExamFilter] = useState("");
-  const [yearFilter, setYearFilter] = useState("");
   const [countryFilter, setCountryFilter] = useState("");
   const [stateFilter, setStateFilter] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -29,7 +28,6 @@ export default function BrowsePage() {
     if (classFilter && paper.class !== classFilter) return false;
     if (subjectFilter && paper.subject !== subjectFilter) return false;
     if (examFilter && paper.exam_name !== examFilter) return false;
-    if (yearFilter && String(paper.year) !== yearFilter) return false;
     if (countryFilter && paper.country !== countryFilter) return false;
     if (stateFilter && paper.state !== stateFilter) return false;
     if (userSearch) {
@@ -162,11 +160,9 @@ export default function BrowsePage() {
             classFilter={classFilter}
             subjectFilter={subjectFilter}
             examFilter={examFilter}
-            yearFilter={yearFilter}
             countryFilter={countryFilter}
             stateFilter={stateFilter}
             setClassFilter={setClassFilter}
-            setYearFilter={setYearFilter}
             setCountryFilter={setCountryFilter}
             setStateFilter={setStateFilter}
             setSubjectFilter={setSubjectFilter}
@@ -222,14 +218,6 @@ export default function BrowsePage() {
                             {paper.state}
                           </p>
                         )}
-
-                        <p className="text-xl lg:text-2xl sketchy-border px-2 rounded-full whitespace-nowrap">
-                          {paper.type}
-                        </p>
-
-                        <p className="text-xl lg:text-2xl sketchy-border px-2 rounded-full whitespace-nowrap">
-                          {paper.year}
-                        </p>
                       </div>
 
                       <div className="flex gap-1 flex-wrap">

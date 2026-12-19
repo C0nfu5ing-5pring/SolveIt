@@ -3,13 +3,11 @@ const Sidebar = ({
   classFilter,
   subjectFilter,
   examFilter,
-  yearFilter,
   countryFilter,
   stateFilter,
   setClassFilter,
   setSubjectFilter,
   setExamFilter,
-  setYearFilter,
   setCountryFilter,
   setStateFilter,
 }) => {
@@ -23,10 +21,6 @@ const Sidebar = ({
 
   const uniqueExams = [
     ...new Set((papers || []).map((paper) => paper.exam_name).filter(Boolean)),
-  ].sort();
-
-  const uniqueYears = [
-    ...new Set((papers || []).map((paper) => paper.year).filter(Boolean)),
   ].sort();
 
   const uniqueCountries = [
@@ -101,27 +95,6 @@ const Sidebar = ({
             >
               <option value="">All Exams</option>
               {uniqueExams.map((ans) => (
-                <option key={ans} value={ans}>
-                  {ans}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="year" className="text-3xl">
-              Year
-            </label>
-            &nbsp; &nbsp;
-            <select
-              name="year"
-              id="year"
-              value={yearFilter}
-              className="w-full px-1 py-1 focus:outline-none border-2 rounded-sm text-xl"
-              onChange={(e) => setYearFilter(e.target.value)}
-            >
-              <option value="">All Years</option>
-              {uniqueYears.map((ans) => (
                 <option key={ans} value={ans}>
                   {ans}
                 </option>
