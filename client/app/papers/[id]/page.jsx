@@ -102,6 +102,11 @@ export default function PaperPage() {
   const filesizeinmb = (paper.file_size / 1024 / 1024).toFixed(1);
   const filesizeinkb = (paper.file_size / 1024).toFixed(1);
 
+  const isIOSDevices =
+    typeof navigator !== "undefined" &&
+    (/iPad|iPhone/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+
   return (
     <div className="flex flex-col md:flex-row gap-5 md:h-[83vh]">
       <button
@@ -112,11 +117,21 @@ export default function PaperPage() {
       </button>
 
       <div className="w-full md:flex-1 h-[75dvh] md:h-full sketchy-border rounded-xl overflow-hidden p-1 shrink-0">
-        <iframe
-          src={`${process.env.NEXT_PUBLIC_API_URL}${paper.file_path}`}
-          className="w-full h-full rounded-xl"
-          title={paper.title}
-        />
+        {isIOSDevices ? (
+          <a
+            href={`${process.env.NEXT_PUBLIC_API_URL}${paper.file_path}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open PDF
+          </a>
+        ) : (
+          <iframe
+            src={`${process.env.NEXT_PUBLIC_API_URL}${paper.file_path}`}
+            className="w-full h-full rounded-xl"
+            title={paper.title}
+          />
+        )}
       </div>
 
       <div className="w-full md:w-96 md:h-full md:overflow-y-auto flex flex-col gap-3 lg:gap-3">
