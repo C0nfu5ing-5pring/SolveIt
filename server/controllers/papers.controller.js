@@ -36,7 +36,7 @@ export const uploadPaper = async (req, res) => {
     const filePath = `/uploads/${req.file.filename}`;
 
     const [result] = await db.query(
-      "INSERT INTO papers (uploaded_by, title, description, class, subject, exam_name, country, state, file_path, page_count, file_size) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      "INSERT INTO papers (uploaded_by, title, description, class, subject, exam_name, country, state, file_path, page_count, file_size) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
       [
         req.userId,
         title,
