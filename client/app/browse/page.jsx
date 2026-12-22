@@ -75,49 +75,6 @@ export default function BrowsePage() {
     router.push(`/papers/${paper.id}`);
   };
 
-  const handleDownloadButtonClick = async (paper) => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      return;
-    }
-
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/papers/${paper.id}/download`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
-      );
-
-      if (res.status === 400 || res.status === 401) {
-        handleAuthError(router);
-        return;
-      }
-
-      if (!res.ok) {
-        toast.error("Failed to download the file :(");
-        throw new Error("Failed to download the file :(");
-      }
-
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${paper.title}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(url);
-      toast(<CustomToast msg="Downloaded successfully" />);
-    } catch (err) {
-      toast(<CustomToast msg="Error during downloading :(" />);
-      console.error("Error during downloading :(", err);
-    }
-  };
-
   if (loading) {
     return <p className="text-center text-4xl mt-10">Loading papers...</p>;
   }

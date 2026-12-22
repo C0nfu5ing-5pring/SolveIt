@@ -1,109 +1,105 @@
-"use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
-import anybody from "../public/images/anybody.png";
-import arrow from "../public/images/arrow.png";
-import notes from "../public/images/notes.png";
-import share from "../public/images/share.png";
-import signup from "../public/images/signup.jpg";
+import Link from "next/link";
+import HomePage from "../components/HomePage.jsx";
 
-export default function Home() {
-  const [search, setSearch] = useState("");
-  const router = useRouter();
+async function getRecentlyAdded() {
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/api/papers/recents?limit=3`,
+      { next: { revalidate: 60 } },
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : (data.papers ?? []);
+  } catch {
+    return [];
+  }
+}
 
-  const handleOnBrowseClick = () => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      router.push("/signup");
-      return;
-    }
-
-    router.push(`/browse?search=${encodeURIComponent(search)}`);
-  };
-
-  const handleGuestLogin = async () => {
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: "guest@gmail.com",
-            password: "guest123",
-          }),
-        },
-      );
-
-      const data = await res.json();
-
-      if (data.success) {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-        router.push("/browse");
-      }
-    } catch (err) {
-      console.error("Failed to login as a guest please try again", err);
-    }
-  };
+export default async function Home() {
+  const recentlyAddedPapers = await getRecentlyAdded();
 
   return (
-    <div className="relative flex-1 min-h-0 overflow-hidden px-5 py-10 sm:px-8 md:px-12 lg:px-16 flex flex-col items-center justify-center text-center">
-      <img
-        src={anybody.src}
-        alt="Anybody can contribute"
-        className="hidden md:block absolute w-32 md:w-40 lg:w-80 left-[5%] lg:left-[18%] top-[15%] lg:top-[18%] -rotate-12"
-      />
+    <div className="flex-1 px-5 py-10 sm:px-8 md:px-12 lg:px-16 flex flex-col text-center">
+      <HomePage />
 
-      <img
-        src={signup.src}
-        alt="Try without signing up!"
-        className="hidden md:block absolute w-28 md:w-40 lg:w-80 right-[4%] lg:right-[8%] top-[13%] lg:top-[16%] rotate-12"
-      />
+      <div className="flex flex-col gap-6">
+        <h2 className="text-5xl lg:text-6xl font-bold">Recently Added</h2>
 
-      <img
-        src={notes.src}
-        alt="Notes for JEE, NEET"
-        className="hidden sm:block absolute w-28 md:w-40 lg:w-80  left-[3%] md:left-[7%] lg:left-[10%] bottom-[12%] lg:bottom-[18%] rotate-6"
-      />
+        {recentlyAddedPapers.length === 0 ? (
+          <p className="text-lg md:text-2xl">
+            Can't load recent papers right now. The server might be down.
+          </p>
+        ) : (
+          <div className="columns-2 md:columns-3 lg:columns-4 gap-4 text-left">
+            {recentlyAddedPapers.map((paper) => (
+              <Link
+                key={paper.id}
+                href={`/papers/${paper.id}}`}
+                className="sketchy-border rounded-xl bg-[#fffef9] p-4 mb-4 flex flex-col gap-3 active:scale-95 transition-all"
+              >
+                <div key={paper.id} className="mb-4 ">
+                  <div className="flex flex-col">
+                    <div className="px-3 sketchy-border rounded-full whitespace-nowrap w-fit">
+                      <p className="text-xl lg:text-2xl">{paper.subject}</p>
+                    </div>
+                    <div>
+                      <p className="text-base mt-1 lg:text-md">
+                        Class {paper.class}, {paper.exam_name}
+                      </p>
+                    </div>
+                  </div>
 
-      <img
-        src={share.src}
-        alt="Share NOTES"
-        className="hidden md:block absolute w-28 md:w-40 lg:w-60 right-[4%] lg:right-[9%] bottom-[12%] lg:bottom-[17%] -rotate-6"
-      />
+                  <div>
+                    <div>
+                      <h1 className="lg:text-3xl text-2xl">
+                        {paper.title.length > 20
+                          ? paper.title.slice(0, 20) + "..."
+                          : paper.title}
+                      </h1>
+                    </div>
+                    <div>
+                      {paper.description !== null && (
+                        <p className="text-lg">
+                          {paper.description.length > 40
+                            ? paper.description.slice(0, 40) + "..."
+                            : paper.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
-      <img
-        src={arrow.src}
-        alt="Arrow image"
-        className="hidden lg:block absolute w-20 lg:w-24 left-[50%] bottom-[20%] rotate-12"
-      />
-      <div className="relative z-10 flex flex-col items-center">
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-          Solve It
-        </h1>
+                  <div>
+                    <div className="flex flex-col gap-2">
+                      <p className="mx-auto text-base lg:text-lg">
+                        {paper.page_count} pages,{" "}
+                        {paper.download_count == 1
+                          ? paper.download_count + " download"
+                          : paper.download_count + " downloads"}
+                      </p>
+                      <hr className="mt-auto" />
+                    </div>
+                  </div>
 
-        <p className="mt-2 max-w-[90vw] sm:max-w-xl text-lg sm:text-xl md:text-2xl lg:text-3xl leading-tight">
-          Find and share previous year question papers
-        </p>
-      </div>
+                  <div className="flex justify-between gap-2">
+                    <p className="text-sm">
+                      Uploaded by{" "}
+                      <span className="underline">{paper.uploader_name}</span>
+                    </p>
+                    <p className="text-sm">
+                      {new Date(paper.uploaded_at).toLocaleDateString("en-GB", {
+                        day: "2-digit",
 
-      <div className="relative z-10 mt-5 flex w-full max-w-sm flex-col sm:flex-row sm:max-w-none items-center justify-center gap-3">
-        <button
-          className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit bg-black text-white px-5 sm:px-6 py-2 rounded-xl cursor-pointer"
-          onClick={handleOnBrowseClick}
-        >
-          Browse Papers
-        </button>
+                        month: "2-digit",
 
-        <button
-          onClick={handleGuestLogin}
-          className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit bg-black text-white px-5 sm:px-6 py-2 rounded-xl cursor-pointer"
-        >
-          Continue as guest
-        </button>
+                        year: "2-digit",
+                      })}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
