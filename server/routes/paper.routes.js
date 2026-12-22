@@ -6,6 +6,7 @@ import {
   getPaperById,
   deletePaper,
   getMyPapers,
+  recentlyAdded,
 } from "../controllers/papers.controller.js";
 import { verifyToekn } from "../middleware/auth.js";
 import { upload } from "../middleware/upload.js";
@@ -13,6 +14,7 @@ import { upload } from "../middleware/upload.js";
 const router = express.Router();
 
 router.get("/", getPapers);
+router.get("/recents", recentlyAdded);
 router.get("/my-papers", verifyToekn, getMyPapers);
 router.get("/:id/download", verifyToekn, downloadPaper);
 router.get("/:id", getPaperById);

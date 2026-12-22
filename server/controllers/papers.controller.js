@@ -213,3 +213,28 @@ export const deletePaper = async (req, res) => {
       .json({ success: false, message: "Something went wrong" });
   }
 };
+
+export const recentlyAdded = async (req, res) => {
+  try {
+    const latestCount = Math.min(parseInt(req.query.limit) || 3, 4);
+
+    const [papers] = await db.query(
+      `SELECT papers.id, papers.title, papers.description, papers.subject,
+              papers.class, papers.exam_name, papers.page_count,
+              papers.download_count, papers.uploaded_at,
+              users.name AS uploader_name
+       FROM papers
+       LEFT JOIN users ON papers.uploaded_by = users.id
+       ORDER BY papers.uploaded_at DESC
+       LIMIT ?`,
+      [latestCount],
+    );
+
+    return res.json({ success: true, papers });
+  } catch (err) {
+    console.error(err);
+    return res
+      .status(500)
+      .json({ success: false, message: "can't fetch recently added rn" });
+  }
+};
