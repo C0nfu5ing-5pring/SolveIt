@@ -45,7 +45,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex-1 min-h-0 overflow-hidden px-5 py-10 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-8 text-center">
+    <div className="flex-1 min-h-0 px-5 py-10 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-8 text-center">
       <div className="flex flex-col gap-2 md:gap-5">
         <h1 className="font-bold text-6xl leading-12 md:text-7xl lg:text-8xl tracking-tighter">
           Practice Starts Here!
@@ -79,7 +79,7 @@ export default function Home() {
         </button>
         <button
           onClick={handleGuestLogin}
-          className="px-3 py-2 lg:px-4 lg:py-3 bg-white active:scale-95 transition-all rounded-xl cursor-pointer sketchy-border text-blck text-lg lg:text-xl"
+          className="px-3 py-2 lg:px-4 lg:py-3 bg-[#fffef9] active:scale-95 transition-all rounded-xl cursor-pointer sketchy-border text-blck text-lg lg:text-xl"
         >
           Continue as guest
         </button>

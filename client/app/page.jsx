@@ -30,15 +30,15 @@ export default async function Home() {
             Can't load recent papers right now. The server might be down.
           </p>
         ) : (
-          <div className="columns-2 md:columns-3 lg:columns-4 gap-4 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
             {recentlyAddedPapers.map((paper) => (
               <Link
                 key={paper.id}
                 href={`/papers/${paper.id}}`}
-                className="sketchy-border rounded-xl bg-[#fffef9] p-4 mb-4 flex flex-col gap-3 active:scale-95 transition-all"
+                className="sketchy-border rounded-xl bg-[#fffef9] p-4 flex flex-col gap-3 active:scale-95 transition-all"
               >
                 <div key={paper.id} className="mb-4 ">
-                  <div className="flex flex-col">
+                  <div className="flex flex-col gap-3">
                     <div className="px-3 sketchy-border rounded-full whitespace-nowrap w-fit">
                       <p className="text-xl lg:text-2xl">{paper.subject}</p>
                     </div>
@@ -52,8 +52,8 @@ export default async function Home() {
                   <div>
                     <div>
                       <h1 className="lg:text-3xl text-2xl">
-                        {paper.title.length > 20
-                          ? paper.title.slice(0, 20) + "..."
+                        {paper.title.length > 25
+                          ? paper.title.slice(0, 25) + "..."
                           : paper.title}
                       </h1>
                     </div>
