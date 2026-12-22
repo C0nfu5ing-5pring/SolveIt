@@ -18,6 +18,10 @@ export default function Home() {
     router.push(`/browse?search=${encodeURIComponent(search)}`);
   };
 
+  const onSearchClick = () => {
+    router.push("/browse");
+  };
+
   const handleGuestLogin = async () => {
     try {
       const res = await fetch(
@@ -64,7 +68,10 @@ export default function Home() {
           />
         </div>
         <div>
-          <button className="bg-black px-3 cursor-pointer active:scale-95 transition-all py-2  rounded-xl lg:px-5 lg:py-4 text-lg lg:text-xl  text-white">
+          <button
+            onClick={onSearchClick}
+            className="bg-black px-3 cursor-pointer active:scale-95 transition-all py-2  rounded-xl lg:px-5 lg:py-4 text-lg lg:text-xl  text-white"
+          >
             Search
           </button>
         </div>
