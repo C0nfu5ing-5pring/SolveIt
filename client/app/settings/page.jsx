@@ -10,9 +10,52 @@ import { useRouter } from "next/navigation";
 import { handleAuthError } from "../../lib/handleAuthError";
 import Avatar from "../../components/Avatar";
 import AvatarBuilder from "../../components/AvatarBuilder";
-import { redirect } from "next/navigation";
+function PasswordFields({ onSubmit, busy, isGuest }) {
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
 
-const page = () => {
+  const submit = async () => {
+    const ok = await onSubmit(current, next);
+    if (ok) {
+      setCurrent("");
+      setNext("");
+    }
+  };
+
+  return (
+    <div className="flex gap-2 flex-wrap">
+      <div className="sketchy-border rounded-xl">
+        <input
+          className="text-xl py-1 cursor-pointer px-2"
+          type="password"
+          placeholder="Current password"
+          value={current}
+          onChange={(e) => setCurrent(e.target.value)}
+        />
+      </div>
+
+      <div className="sketchy-border rounded-xl">
+        <input
+          className="text-xl py-1 cursor-pointer px-2"
+          type="password"
+          placeholder="New password"
+          value={next}
+          onChange={(e) => setNext(e.target.value)}
+        />
+      </div>
+
+      <button
+        disabled={busy || isGuest}
+        onClick={submit}
+        className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit ml-auto bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {isGuest ? "Not allowed for guests" : busy ? "Changing..." : "Change"}
+      </button>
+    </div>
+  );
+}
+
+const Page = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [newEmail, setNewEmail] = useState("");
@@ -23,18 +66,19 @@ const page = () => {
   const [myPapers, setMyPapers] = useState([]);
   const [papersLoading, setPapersLoading] = useState(true);
   const [deletePaperId, setDeletePaperId] = useState(null);
-  const router = useRouter();
   const [showAvatarBuilder, setShowAvatarBuilder] = useState(false);
   const [avatarConfig, setAvatarConfig] = useState(null);
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
   const [changingPassword, setChangingPassword] = useState(false);
+  const router = useRouter();
   const isUserGuest = user?.email === "guest@gmail.com";
 
   useEffect(() => {
     const fetchUser = async () => {
       const token = localStorage.getItem("token");
-      if (!token) return;
+      if (!token) {
+        setLoading(false);
+        return;
+      }
 
       try {
         const res = await fetch(
@@ -165,8 +209,8 @@ const page = () => {
     }
   };
 
-  const handleChangePassword = async () => {
-    if (!currentPassword || !newPassword) return;
+  const handleChangePassword = async (currentPassword, newPassword) => {
+    if (!currentPassword || !newPassword) return false;
 
     const token = localStorage.getItem("token");
     setChangingPassword(true);
@@ -187,11 +231,9 @@ const page = () => {
       const data = await res.json();
       if (data.success) {
         toast(<CustomToast msg="Password updated successfully" />);
-        setCurrentPassword("");
-        setNewPassword("");
-      } else {
-        toast(<CustomToast msg={data.message} />);
+        return true;
       }
+      toast(<CustomToast msg={data.message} />);
     } catch (err) {
       console.error("Failed to update password", err);
       toast(
@@ -200,6 +242,7 @@ const page = () => {
     } finally {
       setChangingPassword(false);
     }
+    return false;
   };
 
   const handleDeleteAccount = async () => {
@@ -281,7 +324,6 @@ const page = () => {
       toast(<CustomToast msg="Couldn't reach server :(" />);
     } finally {
       setDeletePaperId(null);
-      redirect("/browse");
     }
   };
 
@@ -295,11 +337,11 @@ const page = () => {
       </div>
       <div className="columns-1 md:columns-3 lg:columns-3 lg:gap-2">
         <div className="sketchy-border p-5 rounded-xl flex flex-col gap-2 lg:gap-3 mb-5 break-inside-avoid">
-          <h1 className="text-2xl lg:text-3xl">Profile</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold">Profile</h1>
           <div className="flex gap-5 lg:gap-10">
             <button
               onClick={() => setShowAvatarBuilder(true)}
-              className="rounded-full flex items-center cursor-pointer active:scale-95 transition-all justify-center w-20 h-20 lg:w-25 lg:h-25 sketchy-border shrink-0"
+              className="relative rounded-full flex items-center cursor-pointer active:scale-95 transition-all justify-center w-20 h-20 lg:w-25 lg:h-25 sketchy-border shrink-0"
             >
               <Avatar config={avatarConfig} size={100} />
               <div className="absolute bg-black text-white z-10 rounded-full right-0 bottom-0 w-fit px-2 ">
@@ -308,9 +350,11 @@ const page = () => {
             </button>
 
             <div className="flex flex-col lg:gap-2 ">
-              <p className="text-xl">Name: {user.name}</p>
-              <p className="text-xl">Email: {user.email}</p>
-              <p className="text-xl">
+              <p className="text-xl lg:text-2xl font-bold">Name: {user.name}</p>
+              <p className="text-xl lg:text-2xl font-bold">
+                Email: {user.email}
+              </p>
+              <p className="text-xl lg:text-2xl font-bold">
                 Joined:{" "}
                 {new Date(user.created_at).toLocaleDateString("en-GB", {
                   day: "2-digit",
@@ -323,74 +367,70 @@ const page = () => {
         </div>
 
         <div className="sketchy-border p-5 rounded-xl flex flex-col gap-2 lg:gap-3 mb-5 break-inside-avoid">
-          <h1 className="text-2xl lg:text-3xl">Account</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold">Account</h1>
 
           <div className="flex flex-col gap-1 lg:gap-2 ">
-            <div className="flex justify-between">
-              <p className="text-xl">Email</p>
-              <p className="text-xl">{user.email}</p>
-            </div>
-            <hr className="sketchy-divider" />
-            <div className="flex justify-between">
-              <p className="text-xl">Change Email</p>
-
-              <input
-                className="text-xl mb-3 cursor-pointer px-1"
-                type="email"
-                placeholder="Enter new email address"
-                value={newEmail}
-                onChange={(e) => setNewEmail(e.target.value)}
-              ></input>
-            </div>
-            <button
-              disabled={updating || isUserGuest}
-              onClick={handleEmailUpdate}
-              className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit ml-auto bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isUserGuest
-                ? "Not available for guest"
-                : updating
-                  ? "Updating..."
-                  : "Update"}
-            </button>
-
-            <hr className="sketchy-divider" />
-            <div className="flex justify-between gap-2">
-              <p className="text-xl">Change Password</p>
-              <div className="flex flex-col">
-                <input
-                  className="text-xl mb-3 cursor-pointer px-1"
-                  type="password"
-                  placeholder="Current password"
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                />
-                <input
-                  className="text-xl mb-3 cursor-pointer px-1"
-                  type="password"
-                  placeholder="New password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                />
+            <div className="flex flex-col">
+              <p className="text-xl font-bold lg:text-2xl">Email Address</p>
+              <div className="sketchy-border px-3 py-1 rounded-xl">
+                <p className="text-xl">{user.email}</p>
               </div>
             </div>
-            <button
-              disabled={changingPassword || isUserGuest}
-              onClick={handleChangePassword}
-              className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit ml-auto bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isUserGuest
-                ? "Not available for guest"
-                : changingPassword
-                  ? "Changing..."
-                  : "Change"}
+            <div className="flex flex-col">
+              <p className="text-xl lg:text-2xl font-bold">Change Email</p>
+
+              <div className=" flex items-center w-full gap-3 ">
+                <div className="sketchy-border w-full px-3 py-1 rounded-xl ">
+                  <input
+                    className="text-xl cursor-pointer w-full"
+                    type="email"
+                    placeholder="Enter new email address"
+                    value={newEmail}
+                    onChange={(e) => setNewEmail(e.target.value)}
+                  />
+                </div>
+
+                <button
+                  disabled={updating || isUserGuest}
+                  onClick={handleEmailUpdate}
+                  className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit ml-auto bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isUserGuest
+                    ? "Not available for guest"
+                    : updating
+                      ? "Updating..."
+                      : "Update"}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between gap-2">
+              <p className="text-xl lg:text-2xl font-bold">Change Password</p>
+              <PasswordFields
+                onSubmit={handleChangePassword}
+                busy={changingPassword}
+                isGuest={isUserGuest}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="sketchy-border p-5 rounded-xl flex flex-col gap-2 lg:gap-3 mb-5 break-inside-avoid">
+          <h1 className="text-2xl lg:text-3xl font-bold">Change theme</h1>
+          <h1 className="text-xl lg:text-2xl ">Choose Theme</h1>
+          <div className="flex gap-5">
+            <button className="sketchy-border py-2 px-3 rounded-2xl text-lg lg:text-xl cursor-pointer active:scale-95 transition-all hover:bg-black hover:text-white ">
+              Dark
+            </button>
+            <button className="sketchy-border py-2 px-3 rounded-2xl text-lg lg:text-xl cursor-pointer active:scale-95 transition-all hover:bg-black hover:text-white ">
+              Light
             </button>
           </div>
         </div>
       </div>
 
       <div className="sketchy-border p-5 rounded-xl flex flex-col gap-2 lg:gap-3 mb-5 overflow-y-auto overflow-x-hidden min-w-0 w-full box-border">
-        <h1 className="text-2xl lg:text-3xl">Your Uploads</h1>
+        <h1 className="text-2xl lg:text-3xl font-bold">Your Uploads</h1>
 
         {papersLoading ? (
           <p className="text-lg">Loading your papers...</p>
@@ -402,7 +442,7 @@ const page = () => {
               <div
                 key={paper.id}
                 onClick={() => router.push(`/papers/${paper.id}`)}
-                className="sketchy-border p-5 rounded-xl flex flex-col gap-2 min-w-0 w-full box-border"
+                className="sketchy-border p-5 rounded-xl flex flex-col gap-2 min-w-0 w-full box-border cursor-pointer"
               >
                 <div className="flex flex-col gap-1 min-w-0">
                   <h1 className="lg:text-3xl text-2xl truncate">
@@ -431,7 +471,10 @@ const page = () => {
                   </p>
                   <button
                     disabled={deletePaperId === paper.id}
-                    onClick={() => handleDeletePaper(paper.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeletePaper(paper.id);
+                    }}
                     className="sketchy-border px-2 py-2 rounded-xl bg-[#F05A5A] hover:bg-[#e94b4b] text-lg cursor-pointer active:scale-95 transition-all disabled:opacity-50 shrink-0"
                   >
                     {deletePaperId === paper.id ? (
@@ -455,7 +498,7 @@ const page = () => {
       <div className="sketchy-border-del p-5 rounded-xl">
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex gap-1 flex-col">
-            <h1 className="text-2xl lg:text-3xl  text-[#e94b4b]">
+            <h1 className="text-2xl lg:text-3xl font-bold  text-[#e94b4b]">
               Delete Account
             </h1>
             <p className="text-lg lg:text-xl leading-4">
@@ -487,9 +530,7 @@ const page = () => {
               type="password"
               placeholder="Your password"
               value={deletePassword}
-              onChange={(e) => {
-                setDeletePassword(e.target.value);
-              }}
+              onChange={(e) => setDeletePassword(e.target.value)}
               className="sketchy-border px-3 py-2 rounded-xl text-lg"
             />
             <div className="flex gap-3 justify-end">
@@ -525,4 +566,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
