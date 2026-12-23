@@ -13,6 +13,7 @@ const Page = () => {
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
   const router = useRouter();
+  const [paperLink, setPaperLink] = useState("");
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -76,7 +77,7 @@ const Page = () => {
     <div className="flex flex-col justify-center items-center w-full min-h-[75vh] py-10">
       <div className="w-full max-w-3xl px-5">
         <div className="text-center mb-10">
-          <h1 className="text-5xl md:text-6xl lg:text-8xl">
+          <h1 className="text-5xl md:text-6xl lg:text-8xl font-bold">
             Report a bug (please)
           </h1>
         </div>
@@ -84,7 +85,10 @@ const Page = () => {
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1">
-              <label htmlFor="name" className="text-xl md:text-2xl lg:text-3xl">
+              <label
+                htmlFor="name"
+                className="text-xl md:text-2xl lg:text-3xl font-bold"
+              >
                 Name
               </label>
 
@@ -104,7 +108,7 @@ const Page = () => {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="email"
-                className="text-xl md:text-2xl lg:text-3xl"
+                className="text-xl md:text-2xl lg:text-3xl font-bold"
               >
                 Email
               </label>
@@ -126,7 +130,7 @@ const Page = () => {
           <div className="flex flex-col gap-1">
             <label
               htmlFor="bugType"
-              className="text-xl md:text-2xl lg:text-3xl"
+              className="text-xl md:text-2xl lg:text-3xl font-bold"
             >
               What's wrong?
             </label>
@@ -142,16 +146,35 @@ const Page = () => {
                 <option value="" disabled>
                   Select a problem
                 </option>
-                <option value="broken">Something is broken</option>
-                <option value="ui">UI looks weird</option>
                 <option value="login">Login / Signup problem</option>
                 <option value="upload">Upload problem</option>
                 <option value="download">Download problem</option>
-                <option value="paper">Problem with a paper</option>
+                <option value="paper">Report a paper</option>
                 <option value="other">Something else</option>
               </select>
             </div>
           </div>
+
+          {bugType === "paper" && (
+            <div>
+              <label
+                htmlFor="paperLink"
+                className="text-xl md:text-2xl font-bold   lg:text-3xl"
+              >
+                Paper Link
+              </label>
+              <div className="sketchy-border">
+                <input
+                  id="paperLink"
+                  onChange={(e) => setPaperLink(e.target.value)}
+                  value={paperLink}
+                  className="w-full border-none outline-none bg-transparent cursor-pointer px-3 text-base md:text-lg lg:text-xl py-2"
+                  placeholder="https://solve-it-nine.vercel.app/papers/28"
+                  type="text"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-col gap-1">
             <label
@@ -164,7 +187,7 @@ const Page = () => {
             <div className="sketchy-border">
               <textarea
                 id="description"
-                placeholder="blah blah blah blah"
+                placeholder="tell me more about it"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 required
