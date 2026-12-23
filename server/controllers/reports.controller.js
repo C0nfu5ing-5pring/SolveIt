@@ -3,12 +3,10 @@ import { sendMailOfReport } from "../utils/sendMail.js";
 
 export const submitReport = async (req, res) => {
   try {
-    await sendMailOfReport(req.body);
+    const { name, email, bugType, description, paperLink } = req.body;
 
     if (!name || !email || !bugType || !description) {
-      return res.status(400).json({
-        message: "Please fill in all fields",
-      });
+      return res.status(400).json({ message: "Please fill in all fields" });
     }
 
     const sql = `
@@ -18,6 +16,11 @@ export const submitReport = async (req, res) => {
         `;
 
     await db.execute(sql, [name, email, bugType, description]);
+    try {
+      await sendMailOfReport({ name, email, bugType, description, paperLink });
+    } catch (error) {
+      console.error("Report mail failed:", error);
+    }
 
     res.status(201).json({
       message: "Bug report submitted sucessfully",
