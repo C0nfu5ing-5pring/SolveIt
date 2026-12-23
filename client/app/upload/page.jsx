@@ -573,7 +573,7 @@ export default function UploadPage() {
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
-                className={`flex flex-col py-4 items-center justify-center gap-1 border-2 border-dashed rounded-sm cursor-pointer transition-all ${isDragging ? "border-black bg-gray-100" : "border-black"}`}
+                className={`flex flex-col py-4 items-center justify-center gap-1 border-2 border-dashed rounded-sm cursor-pointer transition-all `}
               >
                 {file ? (
                   <p className="text-sm md:text-base lg:text-lg">{file.name}</p>
@@ -600,7 +600,7 @@ export default function UploadPage() {
             <button
               type="submit"
               disabled={loading}
-              className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit mx-auto bg-[#9EDC7A] hover:bg-[#70c042] px-6 py-2 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="text-lg bg-dark-btn-green md:text-xl lg:text-2xl sketchy-border w-fit mx-auto bg-[#9EDC7A] hover:bg-[#70c042] px-6 py-2 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Uploading..." : "Upload"}
             </button>

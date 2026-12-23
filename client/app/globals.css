@@ -12,9 +12,52 @@
   font-family: kiddos, sans-serif;
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 body {
   background-color: #fffef9;
   color: #171717;
+}
+
+.dark body {
+  background-color: #171717;
+  color: #f5efef;
+}
+
+.dark .sketchy-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 3px solid white;
+  border-radius: inherit;
+  filter: url("#sketch-filter");
+}
+
+.dark .dark-bg-homepage {
+  background-color: #171717;
+}
+
+.dark .dark-bg-homepage-searachbar {
+  background-color: #fffef9;
+  color: #171717;
+}
+
+.dark .dark-bg-cag-homepage {
+  background-color: #171717;
+}
+
+.dark .dark-bg-browse-homepage {
+  background-color: #fffef9;
+  color: #171717;
+}
+
+.dark .bg-dark-btn-green {
+  color: black;
+}
+
+.dark .dark-bg-av {
+  background-color: #171717;
 }
 
 .sketchy-border {

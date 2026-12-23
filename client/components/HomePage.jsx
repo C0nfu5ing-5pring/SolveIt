@@ -70,7 +70,7 @@ export default function Home() {
         <div>
           <button
             onClick={onSearchClick}
-            className="bg-black px-3 cursor-pointer active:scale-95 transition-all py-2  rounded-xl lg:px-5 lg:py-4 text-lg lg:text-xl  text-white"
+            className="bg-black dark-bg-homepage-searachbar px-3 cursor-pointer active:scale-95 transition-all py-2  rounded-xl lg:px-5 lg:py-4 text-lg lg:text-xl  text-white"
           >
             Search
           </button>
@@ -80,13 +80,13 @@ export default function Home() {
       <div className="flex gap-5 lg:gap-7 justify-center">
         <button
           onClick={handleOnBrowseClick}
-          className="px-3 py-2 lg:px-4 lg:py-3 hover:bg-gray-800 bg-black rounded-xl transition-all active:scale-95 cursor-pointer sketchy-border text-white text-lg lg:text-xl"
+          className="px-3 py-2 lg:px-4 lg:py-3 dark-bg-browse-homepage hover:bg-gray-800 bg-black rounded-xl transition-all active:scale-95 cursor-pointer sketchy-border text-white text-lg lg:text-xl"
         >
           Browse Papers
         </button>
         <button
           onClick={handleGuestLogin}
-          className="px-3 py-2 lg:px-4 lg:py-3 bg-[#fffef9] active:scale-95 transition-all rounded-xl cursor-pointer sketchy-border text-blck text-lg lg:text-xl"
+          className="px-3 py-2 lg:px-4 lg:py-3 dark-bg-cag-homepage bg-[#fffef9] active:scale-95 transition-all rounded-xl cursor-pointer sketchy-border text-blck text-lg lg:text-xl"
         >
           Continue as guest
         </button>

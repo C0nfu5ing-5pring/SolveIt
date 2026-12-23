@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { handleAuthError } from "../../lib/handleAuthError";
 import Avatar from "../../components/Avatar";
 import AvatarBuilder from "../../components/AvatarBuilder";
+import { useTheme } from "next-themes";
 function PasswordFields({ onSubmit, busy, isGuest }) {
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
@@ -47,7 +48,7 @@ function PasswordFields({ onSubmit, busy, isGuest }) {
       <button
         disabled={busy || isGuest}
         onClick={submit}
-        className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit ml-auto bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit ml-auto bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isGuest ? "Not allowed for guests" : busy ? "Changing..." : "Change"}
       </button>
@@ -71,6 +72,12 @@ const Page = () => {
   const [changingPassword, setChangingPassword] = useState(false);
   const router = useRouter();
   const isUserGuest = user?.email === "guest@gmail.com";
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -327,6 +334,10 @@ const Page = () => {
     }
   };
 
+  const handleOnThemeChange = () => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  };
+
   return (
     <div className=" flex flex-col lg:px-5 gap-5 pb-10">
       <div>
@@ -393,7 +404,7 @@ const Page = () => {
                 <button
                   disabled={updating || isUserGuest}
                   onClick={handleEmailUpdate}
-                  className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit ml-auto bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-lg md:text-xl leading-4 lg:text-2xl sketchy-border w-fit ml-auto bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isUserGuest
                     ? "Not available for guest"
@@ -416,14 +427,13 @@ const Page = () => {
         </div>
 
         <div className="sketchy-border p-5 rounded-xl flex flex-col gap-2 lg:gap-3 mb-5 break-inside-avoid">
-          <h1 className="text-2xl lg:text-3xl font-bold">Change theme</h1>
-          <h1 className="text-xl lg:text-2xl ">Choose Theme</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold">Theme</h1>
           <div className="flex gap-5">
-            <button className="sketchy-border py-2 px-3 rounded-2xl text-lg lg:text-xl cursor-pointer active:scale-95 transition-all hover:bg-black hover:text-white ">
-              Dark
-            </button>
-            <button className="sketchy-border py-2 px-3 rounded-2xl text-lg lg:text-xl cursor-pointer active:scale-95 transition-all hover:bg-black hover:text-white ">
-              Light
+            <button
+              onClick={handleOnThemeChange}
+              className="sketchy-border py-2 px-3 rounded-2xl text-lg lg:text-xl cursor-pointer active:scale-95 transition-all hover:bg-black hover:text-white "
+            >
+              {resolvedTheme === "dark" ? "Switch to Light" : "Switch to Dark"}
             </button>
           </div>
         </div>
@@ -510,7 +520,7 @@ const Page = () => {
             <button
               disabled={isUserGuest}
               onClick={() => setShowDeleteModal(true)}
-              className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit  bg-[#F05A5A] hover:bg-[#e94b4b] px-6 py-2 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit bg-dark-btn-green  bg-[#F05A5A] hover:bg-[#e94b4b] px-6 py-2 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isUserGuest ? "Not available for guest" : "Delete account"}
             </button>
@@ -537,12 +547,12 @@ const Page = () => {
               <button
                 onClick={handleDeleteAccount}
                 disabled={deleting}
-                className="sketchy-border px-4 py-2 rounded-xl text-lg  cursor-pointer active:scale-95 transition-all disabled:opacity-50"
+                className="sketchy-border px-4 py-2 rounded-xl text-lg  bg-dark-btn-green cursor-pointer active:scale-95 transition-all disabled:opacity-50"
               >
                 {deleting ? "Deleting..." : "Delete Forever"}
               </button>
               <button
-                className="sketchy-border px-4 bg-[#f05a5a] hover:bg-[#e94b4b] py-2 rounded-xl text-lg cursor-pointer active:scale-95 transition-all"
+                className="sketchy-border px-4 bg-[#f05a5a] bg-dark-btn-green hover:bg-[#e94b4b] py-2 rounded-xl text-lg cursor-pointer active:scale-95 transition-all"
                 onClick={() => {
                   setShowDeleteModal(false);
                   setDeletePassword("");

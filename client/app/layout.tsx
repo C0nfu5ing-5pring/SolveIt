@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "../components/Header.jsx";
 import "./globals.css";
 import { ToastContainer, Slide } from "react-toastify";
+import ThemeProvidah from "../components/ThemeProvidah.jsx";
 
 export const metadata: Metadata = {
   title: "Solve it",
@@ -52,8 +53,11 @@ export default function RootLayout({
           </filter>
         </svg>
 
-        <Header />
-        {children}
+        <ThemeProvidah>
+          <Header />
+
+          {children}
+        </ThemeProvidah>
 
         <ToastContainer
           position="top-right"

@@ -35,7 +35,7 @@ export default async function Home() {
               <Link
                 key={paper.id}
                 href={`/papers/${paper.id}}`}
-                className="sketchy-border rounded-xl bg-[#fffef9] p-4 flex flex-col gap-3 active:scale-95 transition-all"
+                className="sketchy-border rounded-xl dark-bg-homepage bg-[#fffef9] p-4 flex flex-col gap-3 active:scale-95 transition-all"
               >
                 <div key={paper.id} className="mb-4 ">
                   <div className="flex flex-col gap-3">

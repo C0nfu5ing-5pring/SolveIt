@@ -68,7 +68,7 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
 
   return (
     <div className="fixed inset-0 bg-[#17171751] flex items-center justify-center z-50 px-4">
-      <div className="sketchy-border bg-[#fffef9] p-6 rounded-xl max-w-md w-full flex flex-col gap-4 max-h-[85vh] overflow-y-auto">
+      <div className="sketchy-border bg-[#fffef9] dark-bg-av p-6 rounded-xl max-w-md w-full flex flex-col gap-4 max-h-[85vh] overflow-y-auto">
         <div className="flex flex-col items-center gap-2">
           <Avatar config={config} size={100} />
           <h2 className="text-2xl">Build Your Avatar</h2>
@@ -81,7 +81,7 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
               <button
                 key={color}
                 onClick={() => setConfig((prev) => ({ ...prev, bg: color }))}
-                className={`w-10 h-10 sketchy-border rounded-full cursor-pointer transition-all active:scale-90 ${
+                className={`w-10 h-10 sketchy-border rounded-2xl cursor-pointer transition-all active:scale-90 ${
                   config.bg === color ? "ring-2 ring-[#171717]" : ""
                 }`}
                 style={{ backgroundColor: color }}
@@ -90,7 +90,7 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
           </div>
         </div>
 
-        <div> 
+        <div>
           <p className="text-lg mb-2">Eyes</p>
           <div className="flex gap-2 flex-wrap">
             {eyes.map((eye) => (
@@ -127,14 +127,14 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
         <div className="flex gap-3 justify-end mt-2">
           <button
             onClick={onClose}
-            className="sketchy-border px-4 py-2 rounded-xl text-lg cursor-pointer active:scale-95 transition-all"
+            className="sketchy-border px-4 py-2 bg- rounded-xl text-lg cursor-pointer active:scale-95 transition-all"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="sketchy-border px-4 py-2 rounded-xl text-lg bg-[#9edc7a] hover:bg-[#70c042] cursor-pointer active:scale-95 transition-all disabled:opacity-50"
+            className="sketchy-border px-4 py-2 rounded-xl text-lg bg-dark-btn-green bg-[#9edc7a] hover:bg-[#70c042] cursor-pointer active:scale-95 transition-all disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save"}
           </button>

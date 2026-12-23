@@ -201,7 +201,7 @@ export default function PaperPage() {
         <div className="flex flex-col gap-3">
           <button
             onClick={handleDownloadButtonClick}
-            className="text-lg sketchy-border flex items-center justify-center gap-2 bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-4 py-2 rounded-xl cursor-pointer w-full"
+            className="text-lg sketchy-border flex items-center justify-center gap-2 bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-4 py-2 rounded-xl cursor-pointer w-full"
           >
             Download
           </button>
