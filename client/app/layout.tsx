@@ -30,15 +30,15 @@ export default function RootLayout({
         >
           <filter
             id="sketch-filter"
-            x="-20%"
-            y="-20%"
-            width="140%"
-            height="140%"
+            x="-5%"
+            y="-10%"
+            width="110%"
+            height="120%"
           >
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.05"
-              numOctaves="3"
+              numOctaves="1"
               result="noise"
             />
 
