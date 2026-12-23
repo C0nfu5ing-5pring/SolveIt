@@ -1,8 +1,9 @@
 import { db } from "../db/mysql.js";
+import { sendMailOfReport } from "../utils/sendMail.js";
 
 export const submitReport = async (req, res) => {
   try {
-    const { name, email, bugType, description } = req.body;
+    await sendMailOfReport(req.body);
 
     if (!name || !email || !bugType || !description) {
       return res.status(400).json({
