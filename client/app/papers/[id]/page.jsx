@@ -6,6 +6,7 @@ import CustomToast from "../../../components/CustomToast.jsx";
 import Image from "next/image.js";
 import notFound from "../../../public/images/404.png";
 import { handleAuthError } from "../../../lib/handleAuthError.js";
+import Avatar from "../../../components/Avatar.jsx";
 
 export default function PaperPage() {
   const { id } = useParams();
@@ -107,6 +108,10 @@ export default function PaperPage() {
     (/iPad|iPhone/.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
 
+  const handleOnReportBtnClick = () => {
+    router.push("/report");
+  };
+
   return (
     <div className="flex flex-col md:flex-row gap-5 md:h-[83vh]">
       <button
@@ -138,8 +143,10 @@ export default function PaperPage() {
         )}
       </div>
 
-      <div className="w-full md:w-96 md:h-full md:overflow-y-auto flex flex-col gap-3 lg:gap-3">
-        <h1 className="lg:text-5xl text-4xl leading-10">{paper.title}</h1>
+      <div className="w-full md:w-96 sketchy-border p-5 rounded-xl md:overflow-y-auto flex flex-col gap-3 lg:gap-3">
+        <h1 className="lg:text-5xl text-4xl leading-10 font-bold">
+          {paper.title}
+        </h1>
 
         {paper.description && (
           <p className="text-xl lg:text-2xl text-gray-700">
@@ -166,50 +173,75 @@ export default function PaperPage() {
         </div>
 
         <hr className="sketchy-divider" />
-        <div className="flex flex-col gap-1">
-          <p className="text-2xl rounded-full whitespace-nowrap">
-            Size:{" "}
-            {filesizeinmb > 0.6 ? filesizeinmb + " MB" : filesizeinkb + " KB"}
-          </p>
-          <p className="text-2xl rounded-full whitespace-nowrap">
-            Length: {paper.page_count} Pages
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-2 gap-1">
           <div>
-            <p className="text-xl">Uploaded By:</p>
-            <p className="text-4xl underline">{paper.uploader_name}</p>
+            <h1 className="text-2xl lg:text-3xl font-bold">Size</h1>
+            <p className="text-2xl rounded-full whitespace-nowrap">
+              {filesizeinmb > 0.6 ? filesizeinmb + " MB" : filesizeinkb + " KB"}
+            </p>
+          </div>
+          <div>
+            <h1 className="text-2xl lg:text-3xl font-bold">Length</h1>
+            <p className="text-2xl rounded-full whitespace-nowrap">
+              {paper.page_count} Pages
+            </p>
           </div>
 
-          <div className="flex flex-col justify-between">
+          <div>
+            <h1 className="text-2xl lg:text-3xl font-bold">Downloads</h1>
             <p className="text-2xl">
-              Date:{" "}
+              {paper.download_count}{" "}
+              {paper.download_count !== 1 ? "downloads" : "download"}
+            </p>
+          </div>
+
+          <div>
+            <h1 className="text-2xl lg:text-3xl font-bold">Date</h1>
+
+            <p className="text-2xl">
               {new Date(paper.uploaded_at).toLocaleDateString("en-GB", {
                 day: "2-digit",
                 month: "2-digit",
                 year: "2-digit",
               })}
             </p>
-            <p className="text-2xl">
-              Downloads: {paper.download_count} downloads
-            </p>
           </div>
         </div>
         <hr className="sketchy-divider" />
 
+        <div className="flex flex-col gap-2">
+          <div>
+            <p className="text-2xl lg:text-3xl font-bold">Uploaded By:</p>
+
+            <div className="flex gap-3">
+              <Avatar />
+              <div>
+                <p className="text-4xl  ">{paper.uploader_name}</p>
+                <p className="text-xl lg:text-2xl underline">View Profile</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="flex flex-col gap-3">
           <button
             onClick={handleDownloadButtonClick}
-            className="text-lg sketchy-border flex items-center justify-center gap-2 bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-4 py-2 rounded-xl cursor-pointer w-full"
+            className="text-lg md:text-xl lg:text-2xl sketchy-border flex items-center justify-center gap-2 bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-4 py-2 rounded-xl cursor-pointer w-full"
           >
             Download
           </button>
           <button
             onClick={() => router.push("/browse")}
-            className="hidden md:flex text-lg sketchy-border items-center justify-center gap-2 border-2 border-black rounded-xl py-2 cursor-pointer active:scale-95 transition-all w-full px-5"
+            className="hidden md:flex text-lg md:text-xl lg:text-2xl sketchy-border items-center justify-center gap-2 border-2 border-black rounded-xl py-2 cursor-pointer active:scale-95 transition-all w-full px-5"
           >
             Back
+          </button>
+          <button
+            type="submit"
+            onClick={handleOnReportBtnClick}
+            className="text-lg md:text-xl bg-dark-btn-green lg:text-2xl sketchy-border w-full bg-[#F05A5A] hover:bg-[#e94b4b] px-6 py-2 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Report
           </button>
         </div>
       </div>
