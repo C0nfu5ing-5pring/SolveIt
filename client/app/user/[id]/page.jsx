@@ -26,7 +26,7 @@ const userProfileViewPage = () => {
       }
     };
     fetchUsersPaper();
-  }, [id]);
+  }, [userId]);
 
   if (papersLoading) {
     return <p className="text-center text-4xl mt-10">Loading papers....</p>;
