@@ -149,7 +149,7 @@ export const getPaperById = async (req, res) => {
     const { id } = req.params;
 
     const [papers] = await db.query(
-      "SELECT papers.*, users.name AS uploader_name FROM papers LEFT JOIN users ON papers.uploaded_by = users.id WHERE papers.id = ?",
+      "SELECT papers.*, users.name AS uploader_name, users.avatar_config FROM papers LEFT JOIN users ON papers.uploaded_by = users.id WHERE papers.id = ?",
       [id],
     );
 
@@ -158,7 +158,14 @@ export const getPaperById = async (req, res) => {
         .status(404)
         .json({ success: false, message: "Someone tore the paper lol" });
     }
-    return res.json({ success: true, paper: papers[0] });
+    const paper = papers[0];
+    try {
+      paper.avatar_config = JSON.parse(paper.avatar_config);
+    } catch {
+      paper.avatar_config = null;
+    }
+
+    return res.json({ success: true, paper: paper });
   } catch (err) {
     console.error(err);
     return res

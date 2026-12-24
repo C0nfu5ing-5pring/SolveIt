@@ -214,7 +214,7 @@ export default function PaperPage() {
             <p className="text-2xl lg:text-3xl font-bold">Uploaded By:</p>
 
             <div className="flex gap-3">
-              <Avatar />
+              <Avatar config={paper.avatar_config} />
               <div>
                 <p className="text-4xl  ">{paper.uploader_name}</p>
                 <p className="text-xl lg:text-2xl underline">View Profile</p>
