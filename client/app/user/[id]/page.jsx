@@ -1,38 +1,37 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
+import Image from "next/image";
 import notFound from "../../../public/images/404.png";
 
 const userProfileViewPage = () => {
   const { userId } = useParams();
-  const [paper, setPaper] = useState(null);
+  const [papers, setPapers] = useState([]);
   const [papersLoading, setPapersLoading] = useState(true);
 
   useEffect(() => {
-    const fetchUsersPaper = async () => {
+    if (!userId) return;
+    const fetchUsersPapers = async () => {
       try {
-        const responseFromTheAPI = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/user/${userId}`,
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/papers/user/${userId}`,
         );
-        const record = await responseFromTheAPI.json();
-
-        if (record.success) {
-          setPaper(record.paper);
-        }
-      } catch (erro) {
-        console.error(erro);
+        const record = await res.json();
+        if (record.success) setPapers(record.papersFromUser);
+      } catch (error) {
+        console.error(error);
       } finally {
         setPapersLoading(false);
       }
     };
-    fetchUsersPaper();
+    fetchUsersPapers();
   }, [userId]);
 
   if (papersLoading) {
     return <p className="text-center text-4xl mt-10">Loading papers....</p>;
   }
 
-  if (!paper) {
+  if (papers.length == 0) {
     return (
       <div className="flex flex-col h-[80vh] justify-center items-center gap-4">
         <Image src={notFound} alt="404 Not Found!" width={400} height={700} />
@@ -52,10 +51,11 @@ const userProfileViewPage = () => {
   }
 
   return (
-    <>
-      <h1>Hi</h1>
-      <div>bye</div>
-    </>
+    <ul>
+      {papers.map((p) => (
+        <li key={p.id}>{p.title}</li>
+      ))}
+    </ul>
   );
 };
 
