@@ -245,3 +245,20 @@ export const recentlyAdded = async (req, res) => {
       .json({ success: false, message: "can't fetch recently added rn" });
   }
 };
+
+export const getUserPaperById = async (req, res) => {
+  try {
+    const [papersFromUser] = await db.query(
+      "SELECT * FROM papers WHERE papers.uploaded_by = ?",
+      [req.params.id],
+    );
+
+    return res.json({ success: true, papersFromUser: papersFromUser });
+  } catch (eror) {
+    console.log(eror);
+    return res.status(500).json({
+      success: false,
+      message: "can't get the papers from this user for some reason",
+    });
+  }
+};
