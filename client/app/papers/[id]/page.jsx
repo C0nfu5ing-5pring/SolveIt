@@ -122,7 +122,7 @@ export default function PaperPage() {
         Back
       </button>
 
-      <div className="w-full md:flex-1 h-[75dvh] md:h-full sketchy-border rounded-xl overflow-hidden p-1 shrink-0">
+      <div className="w-full md:flex-1 h-[75vh] md:h-full sketchy-border rounded-xl overflow-hidden p-1 shrink-0">
         {isIOSDevices ? (
           <a
             href={`${process.env.NEXT_PUBLIC_API_URL}${paper.file_path}`}
