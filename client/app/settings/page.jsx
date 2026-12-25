@@ -404,7 +404,7 @@ const Page = () => {
                 <button
                   disabled={updating || isUserGuest}
                   onClick={handleEmailUpdate}
-                  className="text-lg md:text-xl leading-4 lg:text-2xl sketchy-border w-fit ml-auto bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] px-3 py-1 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-lg md:text-xl leading-4 lg:text-2xl py-3 sketchy-border w-fit ml-auto bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] px-3 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isUserGuest
                     ? "Not available for guest"

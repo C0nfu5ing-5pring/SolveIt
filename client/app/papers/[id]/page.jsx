@@ -150,9 +150,7 @@ export default function PaperPage() {
         </h1>
 
         {paper.description && (
-          <p className="text-xl lg:text-2xl text-gray-700">
-            {paper.description}
-          </p>
+          <p className="text-xl lg:text-2xl ">{paper.description}</p>
         )}
 
         <div className="flex gap-2 flex-wrap">

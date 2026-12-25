@@ -67,9 +67,8 @@ const UserProfileViewPage = () => {
           <Avatar config={user.avatar_config} />
           <div>
             <p className="text-4xl">{user.name}</p>
-            <p className="text-xl">
-              Number of papers uploaded: {papers.length}
-            </p>
+            <p className="text-xl">Papers Uploaded: {papers.length}</p>
+            <p className="text-xl">Joined on: {user.created_at}</p>
           </div>
         </div>
       </div>
@@ -138,10 +137,6 @@ const UserProfileViewPage = () => {
                 </div>
 
                 <div className="flex justify-between gap-2">
-                  <p className="text-sm">
-                    Uploaded by{" "}
-                    <span className="underline">{paper.uploader_name}</span>
-                  </p>
                   <p className="text-sm">
                     {new Date(paper.uploaded_at).toLocaleDateString("en-GB", {
                       day: "2-digit",

@@ -249,7 +249,7 @@ export const recentlyAdded = async (req, res) => {
 export const getUserPaperById = async (req, res) => {
   try {
     const [users] = await db.query(
-      "SELECT id, name, avatar_config FROM users WHERE id = ?",
+      "SELECT id, name, avatar_config, created_at FROM users WHERE id = ?",
       [req.params.id],
     );
     const [papersFromUser] = await db.query(
