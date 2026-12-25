@@ -248,17 +248,29 @@ export const recentlyAdded = async (req, res) => {
 
 export const getUserPaperById = async (req, res) => {
   try {
+    const [users] = await db.query(
+      "SELECT id, name, avatar_config FROM users WHERE id = ?",
+      [req.params.id],
+    );
     const [papersFromUser] = await db.query(
-      "SELECT * FROM papers WHERE papers.uploaded_by = ?",
+      "SELECT * FROM papers WHERE uploaded_by = ?",
       [req.params.id],
     );
 
-    return res.json({ success: true, papersFromUser: papersFromUser });
-  } catch (eror) {
-    console.log(eror);
-    return res.status(500).json({
-      success: false,
-      message: "can't get the papers from this user for some reason",
-    });
+    const user = users[0] || null;
+    if (user) {
+      try {
+        user.avatar_config = JSON.parse(user.avatar_config);
+      } catch {
+        user.avatar_config = null;
+      }
+    }
+
+    return res.json({ success: true, user, papersFromUser });
+  } catch (err) {
+    console.error(err);
+    return res
+      .status(500)
+      .json({ success: false, message: "Something went wrong" });
   }
 };
