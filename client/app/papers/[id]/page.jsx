@@ -7,6 +7,7 @@ import Image from "next/image.js";
 import notFound from "../../../public/images/404.png";
 import { handleAuthError } from "../../../lib/handleAuthError.js";
 import Avatar from "../../../components/Avatar.jsx";
+import Link from "next/link.js";
 
 export default function PaperPage() {
   const { id } = useParams();
@@ -217,7 +218,12 @@ export default function PaperPage() {
               <Avatar config={paper.avatar_config} />
               <div>
                 <p className="text-4xl  ">{paper.uploader_name}</p>
-                <p className="text-xl lg:text-2xl underline">View Profile</p>
+                <Link
+                  href={`/user/${paper.uploaded_by}`}
+                  className="text-xl lg:text-2xl underline "
+                >
+                  View Profile
+                </Link>
               </div>
             </div>
           </div>
