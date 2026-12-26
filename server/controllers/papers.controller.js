@@ -316,3 +316,21 @@ export const removePaperBookmark = async (req, res) => {
     });
   }
 };
+
+export const getAllBookmarks = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const [papers] = await db.query(
+      "SELECT papers.* FROM bookmarks JOIN papers ON papers.id = bookmarks.paper_id WHERE bookmarks.user_id = ? ORDER BY bookmarks.created_at DESC",
+      [userId],
+    );
+
+    res.json({ success: true, papers: papers });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      success: false,
+      message: "can't fetch the papers rn",
+    });
+  }
+};
