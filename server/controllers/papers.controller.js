@@ -293,3 +293,26 @@ export const addPaperBookmark = async (req, res) => {
       .json({ success: false, message: "can't add mookmarks now" });
   }
 };
+
+export const removePaperBookmark = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const paperId = req.params.id;
+
+    await db.query(`DELETE FROM bookmarks WHERE user_id = ? AND paper_id = ?`, [
+      userId,
+      paperId,
+    ]);
+
+    res.status(200).json({
+      success: true,
+      message: "paper bookmark hsa been removed successfully",
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      success: false,
+      message: "couldn't remove the bookmark for now",
+    });
+  }
+};

@@ -9,6 +9,7 @@ import {
   recentlyAdded,
   getUserPaperById,
   addPaperBookmark,
+  removePaperBookmark,
 } from "../controllers/papers.controller.js";
 import { verifyToekn } from "../middleware/auth.js";
 import { upload } from "../middleware/upload.js";
@@ -22,6 +23,7 @@ router.get("/:id/download", verifyToekn, downloadPaper);
 router.get("/:id", getPaperById);
 router.get("/user/:id", getUserPaperById);
 router.post("/:id/bookmark", verifyToekn, addPaperBookmark);
+router.delete("/:id/bookmark", verifyToekn, removePaperBookmark);
 router.post("/", verifyToekn, upload.single("file"), uploadPaper);
 router.delete("/:id", verifyToekn, deletePaper);
 
