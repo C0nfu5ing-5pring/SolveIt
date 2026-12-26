@@ -3,6 +3,8 @@ import Header from "../components/Header.jsx";
 import "./globals.css";
 import { ToastContainer, Slide } from "react-toastify";
 import ThemeProvidah from "../components/ThemeProvidah.jsx";
+import SmoothScroll from "../components/SmoothScroll.jsx";
+import PageTransitionAnimation from "../components/PageTransitionAnimation.jsx";
 
 export const metadata: Metadata = {
   title: "Solve it",
@@ -52,12 +54,12 @@ export default function RootLayout({
             />
           </filter>
         </svg>
-
-        <ThemeProvidah>
-          <Header />
-
-          {children}
-        </ThemeProvidah>
+        <SmoothScroll>
+          <ThemeProvidah>
+            <Header />
+            <PageTransitionAnimation>{children}</PageTransitionAnimation>
+          </ThemeProvidah>
+        </SmoothScroll>
 
         <ToastContainer
           position="top-right"

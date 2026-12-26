@@ -3,13 +3,10 @@ import Sidebar from "../../components/Sidebar.jsx";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { FilterIcon, Download01Icon } from "@hugeicons/core-free-icons";
-import { toast } from "react-toastify";
-import CustomToast from "../../components/CustomToast.jsx";
+import { FilterIcon } from "@hugeicons/core-free-icons";
 import SearchBar from "../../components/SeachBar.jsx";
 import notFound from "../../public/images/404.png";
 import Image from "next/image";
-import { handleAuthError } from "../../lib/handleAuthError.js";
 
 export default function BrowsePage() {
   const [papers, setPapers] = useState([]);
@@ -127,7 +124,10 @@ export default function BrowsePage() {
           />
         </div>
 
-        <div className="w-full md:flex-1 md:h-full md:overflow-y-auto md:overflow-x-hidden md:pr-2">
+        <div
+          data-lenis-prevent
+          className="w-full md:flex-1 md:h-full md:overflow-y-auto md:overflow-x-hidden md:pr-2"
+        >
           <div className="columns-1 lg:columns-3 xl:columns-4 gap-4">
             {filteredPapersss.map((paper) => {
               const filesizeinmb = (paper.file_size / 1024 / 1024).toFixed(1);
