@@ -274,3 +274,22 @@ export const getUserPaperById = async (req, res) => {
       .json({ success: false, message: "Something went wrong" });
   }
 };
+
+export const addPaperBookmark = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const paperId = req.params.id;
+    await db.query(
+      `INSERT IGNORE INTO bookmarks (user_id, paper_id) VALUES (?,?)`,
+      [userId, paperId],
+    );
+    res
+      .status(201)
+      .json({ success: true, message: "paper bookmarked for later!" });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ success: false, message: "can't add mookmarks now" });
+  }
+};
