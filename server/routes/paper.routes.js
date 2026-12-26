@@ -21,7 +21,7 @@ router.get("/my-papers", verifyToekn, getMyPapers);
 router.get("/:id/download", verifyToekn, downloadPaper);
 router.get("/:id", getPaperById);
 router.get("/user/:id", getUserPaperById);
-router.get("/:id/bookmark", verifyToekn, addPaperBookmark);
+router.post("/:id/bookmark", verifyToekn, addPaperBookmark);
 router.post("/", verifyToekn, upload.single("file"), uploadPaper);
 router.delete("/:id", verifyToekn, deletePaper);
 

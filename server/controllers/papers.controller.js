@@ -277,7 +277,7 @@ export const getUserPaperById = async (req, res) => {
 
 export const addPaperBookmark = async (req, res) => {
   try {
-    const userId = req.user.id;
+    const userId = req.user.userId;
     const paperId = req.params.id;
     await db.query(
       `INSERT IGNORE INTO bookmarks (user_id, paper_id) VALUES (?,?)`,
