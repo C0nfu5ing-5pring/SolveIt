@@ -8,6 +8,7 @@ import notFound from "../../../public/images/404.png";
 import { handleAuthError } from "../../../lib/handleAuthError.js";
 import Avatar from "../../../components/Avatar.jsx";
 import Link from "next/link.js";
+import BookmarkButton from "../../../components/BookmarkButton.jsx";
 
 export default function PaperPage() {
   const { id } = useParams();
@@ -228,12 +229,15 @@ export default function PaperPage() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <button
-            onClick={handleDownloadButtonClick}
-            className="text-lg md:text-xl lg:text-2xl sketchy-border flex items-center justify-center gap-2 bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-4 py-2 rounded-xl cursor-pointer w-full"
-          >
-            Download
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={handleDownloadButtonClick}
+              className="text-lg md:text-xl lg:text-2xl sketchy-border flex items-center justify-center gap-2 bg-dark-btn-green bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-4 py-2 rounded-xl cursor-pointer w-full"
+            >
+              Download
+            </button>
+            <BookmarkButton paperId={paper.id} />
+          </div>
           <button
             onClick={() => router.push("/browse")}
             className="hidden md:flex text-lg md:text-xl lg:text-2xl sketchy-border items-center justify-center gap-2 border-2 border-black rounded-xl py-2 cursor-pointer active:scale-95 transition-all w-full px-5"
