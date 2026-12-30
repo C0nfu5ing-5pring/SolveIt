@@ -5,7 +5,11 @@ import papersRoutes from "./routes/paper.routes.js";
 import reportsRoutes from "./routes/reports.routes.js";
 
 const app = express();
-const allowed = ["http://localhost:3000", "https://solve-it-nine.vercel.app"];
+const allowed = [
+  "http://localhost:3000",
+  "https://solve-it-nine.vercel.app",
+  "https://www.usesolveit.xyz",
+];
 
 app.use(
   cors({
