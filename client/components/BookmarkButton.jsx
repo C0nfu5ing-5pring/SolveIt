@@ -27,11 +27,7 @@ export default function BookmarkButton({ paperId }) {
       }
 
       const data = await response.json();
-      setBookmarked(
-        data.papers.some((p) => {
-          p.id === Number(paperId);
-        }),
-      );
+      setBookmarked(data.papers.some((p) => p.id === Number(paperId)));
     };
 
     checkIsBookmarked();
