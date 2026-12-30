@@ -33,7 +33,9 @@ export default function BookmarkButton({ paperId }) {
         }),
       );
     };
-  });
+
+    checkIsBookmarked();
+  }, [paperId]);
 
   const OnAndOffBookmarkButton = async () => {
     const token = localStorage.getItem("token");
