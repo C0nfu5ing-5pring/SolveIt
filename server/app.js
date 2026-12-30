@@ -9,6 +9,7 @@ const allowed = [
   "http://localhost:3000",
   "https://solve-it-nine.vercel.app",
   "https://www.usesolveit.xyz",
+  "https://usesolveit.xyz",
 ];
 
 app.use(
