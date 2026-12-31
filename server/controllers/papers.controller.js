@@ -393,3 +393,21 @@ export const removePaperUpvote = async (req, res) => {
     });
   }
 };
+
+export const getAllUpvotes = async (req, res) => {
+  try {
+    const userId = req.userId;
+
+    const [allUpvotes] = await db.query(
+      `SELECT * FROM upvotes WHERE user_id = ? ORDER BY created_at DESC`,
+      [userId],
+    );
+
+    return res.json({ success: true, upvotes: allUpvotes });
+  } catch (error) {
+    console.log(error);
+    res
+      .status(500)
+      .json({ success: false, message: "couldn't fetch all the upvotes " });
+  }
+};

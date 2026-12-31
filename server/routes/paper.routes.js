@@ -13,6 +13,7 @@ import {
   getAllBookmarks,
   addPaperUpvotes,
   removePaperUpvote,
+  getAllUpvotes,
 } from "../controllers/papers.controller.js";
 import { verifyToekn } from "../middleware/auth.js";
 import { upload } from "../middleware/upload.js";
@@ -23,6 +24,7 @@ router.get("/", getPapers);
 router.get("/recents", recentlyAdded);
 router.get("/my-papers", verifyToekn, getMyPapers);
 router.get("/bookmarks", verifyToekn, getAllBookmarks);
+router.get("/upvotes", verifyToekn, getAllUpvotes);
 router.get("/:id/download", verifyToekn, downloadPaper);
 router.get("/:id", getPaperById);
 router.get("/user/:id", getUserPaperById);
