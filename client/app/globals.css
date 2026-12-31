@@ -101,6 +101,13 @@ body {
   filter: url("#sketch-filter");
 }
 
+.dark .sketchy-divider {
+  border: none;
+  height: 2px;
+  background: white;
+  filter: url("#sketch-filter");
+}
+
 .sketchy-toast {
   position: relative !important;
   border: none !important;

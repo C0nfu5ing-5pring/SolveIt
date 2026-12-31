@@ -236,12 +236,7 @@ export default function PaperPage() {
             >
               Download
             </button>
-            <BookmarkButton
-              onClick={() => {
-                toast(<CustomToast msg="Hi" />);
-              }}
-              paperId={paper.id}
-            />
+            <BookmarkButton paperId={paper.id} />
           </div>
           <button
             onClick={() => router.push("/browse")}
