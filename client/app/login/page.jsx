@@ -87,7 +87,7 @@ export default function LoginPage() {
     <div className="flex flex-col justify-center items-center w-full min-h-[90vh] py-10">
       <div className="w-full max-w-3xl px-5">
         <form onSubmit={handleSubmit} className="flex flex-col gap-7">
-          <h1 className="text-center text-5xl md:text-6xl lg:text-8xl">
+          <h1 className="text-center text-5xl md:text-6xl lg:text-8xl font-bold">
             Welcome Back!!!!
           </h1>
 
@@ -97,13 +97,13 @@ export default function LoginPage() {
             </p>
           )}
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col sketchy-border p-5 rounded-xl gap-5">
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="email"
                 className="text-xl md:text-2xl lg:text-3xl"
               >
-                Email
+                Enter email address
               </label>
 
               <div className="sketchy-border">
@@ -124,7 +124,7 @@ export default function LoginPage() {
                 htmlFor="password"
                 className="text-xl md:text-2xl lg:text-3xl"
               >
-                Password
+                Enter your password
               </label>
 
               <div className="sketchy-border">
@@ -144,7 +144,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit mx-auto bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-6 py-2 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="text-lg md:text-xl text-black lg:text-2xl sketchy-border w-fit mx-auto bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-6 py-2 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Logging in" : "Log in"}
               </button>
@@ -154,12 +154,6 @@ export default function LoginPage() {
               >
                 Continue as guest
               </button>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <hr className="border border-dashed w-full" />
-              <p className="text-lg md:text-xl lg:text-2xl">or</p>
-              <hr className="border border-dashed w-full" />
             </div>
           </div>
 

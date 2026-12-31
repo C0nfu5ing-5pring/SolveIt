@@ -55,7 +55,7 @@ export default function SignUpPage() {
     <div className="flex flex-col justify-center items-center w-full min-h-[90vh] py-10">
       <div className="w-full max-w-3xl px-5">
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <h1 className="text-center text-5xl md:text-6xl lg:text-8xl leading-15">
+          <h1 className="text-center text-5xl md:text-6xl lg:text-8xl leading-15 font-bold">
             Create your account
           </h1>
 
@@ -65,9 +65,12 @@ export default function SignUpPage() {
             </p>
           )}
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col sketchy-border rounded-xl p-5 gap-5">
             <div className="flex flex-col gap-1">
-              <label htmlFor="name" className="text-xl md:text-2xl lg:text-3xl">
+              <label
+                htmlFor="name"
+                className="text-xl md:text-2xl lg:text-3xl font-bold"
+              >
                 Name
               </label>
 
@@ -87,7 +90,7 @@ export default function SignUpPage() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="email"
-                className="text-xl md:text-2xl lg:text-3xl"
+                className="text-xl md:text-2xl lg:text-3xl font-bold"
               >
                 Email
               </label>
@@ -108,7 +111,7 @@ export default function SignUpPage() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="password"
-                className="text-xl md:text-2xl lg:text-3xl"
+                className="text-xl md:text-2xl lg:text-3xl font-bold"
               >
                 Password
               </label>
@@ -129,16 +132,10 @@ export default function SignUpPage() {
             <button
               type="submit"
               disabled={loading}
-              className="text-lg md:text-xl lg:text-2xl sketchy-border w-fit mx-auto bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-6 py-2 rounded-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="text-lg md:text-xl text-black lg:text-2xl sketchy-border w-fit mx-auto bg-[#9EDC7A] hover:bg-[#70c042] active:scale-95 transition-all mt-2 px-6 py-2 rounded-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Creating account..." : "Sign Up"}
             </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <hr className="border border-dashed w-full" />
-            <p className="text-lg md:text-xl lg:text-2xl">or</p>
-            <hr className="border border-dashed w-full" />
           </div>
 
           <p className="text-lg md:text-xl lg:text-2xl text-center">
