@@ -71,11 +71,13 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
       <div className="sketchy-border bg-[#fffef9] dark-bg-av p-6 rounded-xl max-w-md w-full flex flex-col gap-4 max-h-[85vh] overflow-y-auto">
         <div className="flex flex-col items-center gap-2">
           <Avatar config={config} size={100} />
-          <h2 className="text-2xl">Build Your Avatar</h2>
+          <h2 className="text-2xl lg:text-4xl font-bold">Build Your Avatar</h2>
         </div>
 
         <div>
-          <p className="text-lg mb-2">Background</p>
+          <p className="text-xl lg:text-2xl font-bold mb-2">
+            Choose background for avatar
+          </p>
           <div className="flex gap-2 flex-wrap">
             {bg_colours.map((color) => (
               <button
@@ -91,13 +93,13 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
         </div>
 
         <div>
-          <p className="text-lg mb-2">Eyes</p>
+          <p className="text-xl lg:text-2xl font-bold mb-2">Choose eyes</p>
           <div className="flex gap-2 flex-wrap">
             {eyes.map((eye) => (
               <button
                 key={eye}
                 onClick={() => setConfig((prev) => ({ ...prev, eyes: eye }))}
-                className={`px-3 py-1 rounded-xl text-lg sketchy-border cursor-pointer active:scale-95 transition-all capitalize ${
+                className={`hover:bg-white hover:text-black px-3 py-1 rounded-xl text-lg lg:text-xl sketchy-border cursor-pointer active:scale-95 transition-all capitalize ${
                   config.eyes === eye ? "bg-[#171717] text-[#fffef9]" : ""
                 }`}
               >
@@ -108,13 +110,13 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
         </div>
 
         <div>
-          <p className="text-lg mb-2">Mouth</p>
+          <p className="text-xl lg:text-2xl font-bold mb-2">Choose mouth</p>
           <div className="flex gap-2 flex-wrap">
             {mouth.map((mth) => (
               <button
                 key={mth}
                 onClick={() => setConfig((prev) => ({ ...prev, mouth: mth }))}
-                className={`px-3 py-1 rounded-xl text-lg sketchy-border cursor-pointer active:scale-95 transition-all capitalize ${
+                className={`hover:bg-white hover:text-black px-3 py-1 rounded-xl text-lg lg:text-xl sketchy-border cursor-pointer active:scale-95 transition-all capitalize ${
                   config.mouth === mth ? "bg-[#171717] text-[#fffef9]" : ""
                 }`}
               >
@@ -127,7 +129,7 @@ export default function AvatarBuilder({ currentConfig, onClose, onSave }) {
         <div className="flex gap-3 justify-end mt-2">
           <button
             onClick={onClose}
-            className="sketchy-border px-4 py-2 bg- rounded-xl text-lg cursor-pointer active:scale-95 transition-all"
+            className="sketchy-border hover:bg-white hover:text-black px-4 py-2 bg- rounded-xl text-lg cursor-pointer active:scale-95 transition-all"
           >
             Cancel
           </button>
