@@ -370,3 +370,26 @@ export const addPaperUpvotes = async (req, res) => {
       .json({ success: false, message: "couldn't upvote for some reasong" });
   }
 };
+
+export const removePaperUpvote = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const paperId = req.params.paperId;
+
+    await db.query(`DELETE FROM upvotes WHERE user_id = ? and paper_id = ?`, [
+      userId,
+      paperId,
+    ]);
+
+    res.status(200).json({
+      success: true,
+      message: "paper upvote removed successfully ",
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      success: false,
+      message: "failed to remove your upvote for some  reason",
+    });
+  }
+};

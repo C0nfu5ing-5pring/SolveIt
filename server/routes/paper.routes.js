@@ -12,6 +12,7 @@ import {
   removePaperBookmark,
   getAllBookmarks,
   addPaperUpvotes,
+  removePaperUpvote,
 } from "../controllers/papers.controller.js";
 import { verifyToekn } from "../middleware/auth.js";
 import { upload } from "../middleware/upload.js";
@@ -28,6 +29,7 @@ router.get("/user/:id", getUserPaperById);
 router.post("/:id/bookmark", verifyToekn, addPaperBookmark);
 router.post("/:id/upvote", verifyToekn, addPaperUpvotes);
 router.delete("/:id/bookmark", verifyToekn, removePaperBookmark);
+router.delete("/:id/upvote", verifyToekn, removePaperUpvote);
 router.post("/", verifyToekn, upload.single("file"), uploadPaper);
 router.delete("/:id", verifyToekn, deletePaper);
 
