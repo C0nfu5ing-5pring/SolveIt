@@ -1,6 +1,6 @@
 # Solve it v(1.0.0)
 
-SolveIt is a website that I've made as a student for students. Whenever I am preparing for any examinations, I didn't have any resources so I had to buy them or ask for notes from a friend. I wanted to change that so, I made this website. You can upload your notes, PYQs, ANY PDF related to studies FOR FREE on SolveIt.
+SolveIt is a website that I've made as a student for students. Whenever I am preparing for any examination, I don't have any resources so I have to buy them or ask for notes from a friend. I wanted to change that so, I made this website. You can upload your notes, PYQs, ANY PDF related to studies FOR FREE on SolveIt.
 
 # Features
 
@@ -47,21 +47,29 @@ SolveIt is a website that I've made as a student for students. Whenever I am pre
 - Paper card UI has been improved by a large margin
 - More notifications using react-toastify haave been added across the website
 - Cards contain more details about the papers, more detail about it can be seen in /papers/:id
+- Minor responsiveness fixes are also added in the new version
 
 # Screenshots
 
-![Home Page](/client/public/images/homepage.png)
+![Home Page](/client/public/images/landingpage.png)
 ![Log in Page](/client/public/images/loginpage.png)
 ![Sign up Page](/client/public/images/signuppage.png)
 ![Browse Page](/client/public/images/browsepage.png)
 ![Upload Page](/client/public/images/uploadpage.png)
-![Report a Bug Page](/client/public/images/reportabugpage.png)
+![Report a Bug Page](/client/public/images/reportpage.png)
 ![Settings Page](/client/public/images/settingspage.png)
-![Update Avatar Modal](/client/public/images/upadateavatarmodal.png)
+![Update Avatar Modal](/client/public/images/avatarbuilder.png)
+![Upvoted Page](/client/public/images/upvotedpapers.png)
+![Bookmarks Page](/client/public/images/bookmarkspage.png)
+![Filter](/client/public/images/filter.png)
+![Profile Page](/client/public/images/profilepage.png)
+![Paper Page](/client/public/images/paperpage.png)
+![Email Report](/client/public/images/emailreport.png)
+![Couldn't Find Page](/client/public/images/couldntfindpage.png)
 
 # Live Website
 
-[SolveIt](https://www.solve-it-nine.vercel.app)
+[SolveIt](https://www.usesolveit.xyz)
 
 # Architecture
 
@@ -92,6 +100,7 @@ SolveIt is a website that I've made as a student for students. Whenever I am pre
 
 # AI Usage
 
-Used AI to generate SVG of sketched borders to make the site more leaned towards the theme. Used AI for handling password encryption as I have never done that before.
+- Fix PDF view on iPhone and iPads (Safari)
+- Fix bugs during implementing theme feature
 
 # Thank you
