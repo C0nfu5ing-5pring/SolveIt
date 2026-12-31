@@ -70,7 +70,7 @@ export const getPapers = async (req, res) => {
     const { class: className, subject, exam_name, country, state } = req.query;
 
     let query =
-      "SELECT papers.*, users.name AS uploader_name FROM papers LEFT JOIN users ON papers.uploaded_by = users.id WHERE 1=1";
+      "SELECT papers.*, users.name AS uploader_name, (SELECT COUNT(*) FROM upvotes u WHERE u.paper_id = papers.id) AS upvote_count FROM papers LEFT JOIN users ON papers.uploaded_by = users.id WHERE 1=1";
     const parameters = [];
 
     if (className) {
