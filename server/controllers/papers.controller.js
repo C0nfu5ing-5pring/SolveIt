@@ -397,7 +397,14 @@ export const removePaperUpvote = async (req, res) => {
 export const getAllUpvotes = async (req, res) => {
   try {
     const [allUpvotes] = await db.query(
-      `SELECT papers.*, users.name AS uploader_name, (SELECT COUNT(*) FROM upvotes u WHERE u.paper_id = papers.id) AS upvote_count FROM upvotes JOIN papers ON papers.id = upvotes.paper_id LEFT JOIN users ON users.id = papers.uploaded_by WHERE upvotes.user_id = ? ORDER BY upvotes.created_at DESC`,
+      `SELECT papers.*, users.name AS uploader_name,
+         (SELECT COUNT(*) FROM upvotes u WHERE u.paper_id = papers.id) AS upvote_count
+       FROM upvotes
+       JOIN papers ON papers.id = upvotes.paper_id
+       LEFT JOIN users ON users.id = papers.uploaded_by
+       WHERE upvotes.user_id = ?
+       ORDER BY upvotes.created_at DESC`,
+      [userId],
     );
 
     return res.json({ success: true, upvotes: allUpvotes });
