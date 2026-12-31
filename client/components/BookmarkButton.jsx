@@ -2,6 +2,8 @@
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { handleAuthError } from "../lib/handleAuthError";
+import { toast } from "react-toastify";
+import CustomToast from "./CustomToast";
 
 export default function BookmarkButton({ paperId }) {
   const [bookmarked, setBookmarked] = useState(false);
@@ -50,6 +52,11 @@ export default function BookmarkButton({ paperId }) {
 
     if (response.ok) {
       setBookmarked(!bookmarked);
+      toast(
+        <CustomToast
+          msg={bookmarked ? "Bookmarked removed!" : "Bookmark added!"}
+        />,
+      );
     }
 
     if (response.status === 400 || response.status === 401) {
