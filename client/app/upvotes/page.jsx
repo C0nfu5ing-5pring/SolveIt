@@ -32,7 +32,7 @@ const Page = () => {
         }
 
         const data = await response.json();
-        const allUpvotes = data.papers;
+        const allUpvotes = data.upvotes;
         setUpvotes(allUpvotes);
       } catch (err) {
         console.error(err);
@@ -45,11 +45,24 @@ const Page = () => {
 
   return (
     <>
-      {loading && (
-        <p className="text-3xl lg:text-4xl text-center">
-          Loading all your upvotes
-        </p>
-      )}
+      <div className="flex flex-col gap-5 p-5 rounded-xl sketchy-border">
+        <h1 className="text-3xl lg:text-4xl"> Your Upvoted papers</h1>
+        {loading && (
+          <p className="text-3xl lg:text-4xl text-center">
+            Loading your upvoted papers....
+          </p>
+        )}
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {upvotes.map((upvote, key) => {
+            return (
+              <div key={upvote.id || key} className="mb-4 break-inside-avoid">
+                {upvote.id} {upvote.upvote_count}
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 };
