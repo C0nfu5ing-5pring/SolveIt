@@ -399,7 +399,7 @@ export const getAllUpvotes = async (req, res) => {
     const userId = req.userId;
 
     const [allUpvotes] = await db.query(
-      `SELECT *, COUNT(*) AS upvote_countFROM upvotes WHERE user_id = ? ORDER BY created_at DESC`,
+      `SELECT *, COUNT(*) AS upvote_count FROM upvotes WHERE user_id = ? ORDER BY created_at DESC`,
       [userId],
     );
 
