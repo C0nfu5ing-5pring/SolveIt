@@ -7,6 +7,7 @@ import { FilterIcon } from "@hugeicons/core-free-icons";
 import SearchBar from "../../components/SeachBar.jsx";
 import notFound from "../../public/images/404.png";
 import Image from "next/image";
+import UpvoteButton from "../../components/UpvoteButton.jsx";
 
 export default function BrowsePage() {
   const [papers, setPapers] = useState([]);
@@ -186,7 +187,7 @@ export default function BrowsePage() {
                       </div>
 
                       <div>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex gap-2">
                           <button
                             className="bg-black text-white rounded-2xl sketchy-border py-1 w-full cursor-pointer transition-all hover:bg-white hover:text-black active:scale-95"
                             onClick={() => handlePaperClick(paper)}
@@ -195,6 +196,9 @@ export default function BrowsePage() {
                               Open PDF
                             </p>
                           </button>
+                          <UpvoteButton paperId={paper.id} />
+                        </div>
+                        <div className="flex flex-col gap-2">
                           <p className="mx-auto text-base lg:text-lg">
                             {paper.page_count} pages,{" "}
                             {filesizeinmb > 0.6
@@ -204,8 +208,6 @@ export default function BrowsePage() {
                             {paper.download_count == 1
                               ? paper.download_count + " download"
                               : paper.download_count + " downloads"}
-                            , {paper.upvote_count}{" "}
-                            {paper.upvote_count === 1 ? "upvote" : "upvotes"}
                           </p>
                           <hr className="mt-auto" />
                         </div>

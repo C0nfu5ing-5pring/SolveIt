@@ -196,6 +196,14 @@ export default function PaperPage() {
           </div>
 
           <div>
+            <h1 className="text-2xl lg:text-3xl font-bold">Upvotes</h1>
+            <p className="text-2xl">
+              {paper.upvote_count}{" "}
+              {paper.upvote_count === 1 ? "upvote" : "upvotes"}
+            </p>
+          </div>
+
+          <div>
             <h1 className="text-2xl lg:text-3xl font-bold">Date</h1>
 
             <p className="text-2xl">
