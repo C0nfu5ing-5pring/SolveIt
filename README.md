@@ -17,35 +17,33 @@ SolveIt is a website that I've made as a student for students. Whenever I am pre
 - You can post your own notes too! Using the Upload page
 - Upload page consists of many many many exams, and multiple countries like India, Australia, The USA, Canada and China with multiple their competitive exams like SAT, ACT, Gaokao, QCE etc. Rest of the World is also added in the new version
 - If the examination is state-specific, you can select the state also
-- You can report a bug if you face one on Report a Bug page
+- You can report a bug if you face one on Report a Bug page.Reporting a bug directly sends a email to me and I receive it in my mailbox immediately so that it can be fixed ASAP. This is done using nodemailer
 - While reporting a bug, you can select any suitable reason and explain the issue faced by you while using the website
 - In the settings page, you can change the email address, change password OR edit your avatar as well as see your uploads and delete them if you want
-- You can delete your account if you want through settings page itself
+- You can delete your account if you want through settings page itself. You can also see your upvoted papers from the settings page along with your information like email address and join date
 - Every paper that you see on the website is stored in my Raspberry Pi 5
-- I have used Cloudflared private tunnel (I applied for Nest but they are facing some problems so I had to continue with cloudflared)
+- I have used Cloudflared private tunnel
 - Raspberry Pi acts as the server and handles the backend part of the website
-- For above mentioned features, I have controllers papers, auth and reports with functions like updateEmail, updateAvatar, uploadPaper, deletePaper, getMyPapers
+- For above mentioned features, I have controllers papers, auth and reports with functions like updateEmail, updateAvatar, uploadPaper, deletePaper, getMyPapers and many more
 - Routes like /getPaperById, /my-papers, /update-email, /change-avatar, /delete-me, /change-password and many more
 - All the data is stored and managed using MariaDB on the Raspberry Pi
 - All the passwords are first encrypted and then stored in the database
 - Animations and transitions between pages are added using framer motion
 - Black, White and system themes are also available in the website
-- Reporting a bug directly sends a email to me and I receive it in my mailbox immediately so that it can be fixed ASAP. This is done using nodemailer
-- Profile view has also been added to see people's other uploaded PDFs
+- Profile page and profile view has also been added to see people's other uploaded PDFs
 - Avatars are added across the website to tell apart different users
 - You can also bookmark papers that feel important to you and view them on /bookmarks
 - Build number is mention in the home page which redirects to the github repo
 - The landing page shows top 3 recently added papers
 - Upvotes features has also been added to upvote your favourite papers
-- Upload limit is changed to 10MB
-- Domain is added (www.usesolveit.xyz)
-- You can see your upvoted papers from the settings page
-- Overall UI is revamped
+- Max upload limit is 10MB for a PDF file
+- Domain is now added (www.usesolveit.xyz)
+- Overall UI is revamped in the newer version
 - Minor fixes like PDF view on iPad and iPhone is fixed
 - Type of the paper, year field and year filter have been removed
 - Redirect after paper delete has been added
 - Paper card UI has been improved by a large margin
-- More notifications using react-toastify haave been added across the website
+- Notifications using react-toastify haave been added across the website
 - Cards contain more details about the papers, more detail about it can be seen in /papers/:id
 - Minor responsiveness fixes are also added in the new version
 
@@ -92,15 +90,24 @@ SolveIt is a website that I've made as a student for students. Whenever I am pre
 
 - bcrypt
 - react-toastify
-- framer-motion
+- motion
 - lenis
 - react-dom
 - nodemailer
 - next-themes
+- dotenv
+- pdf-lib
+- multer
+- mysql2
+- jsonwebtoken
+- cors
+- react-dom
+
+# Fonts Used
+
+- KIdDOS
 
 # AI Usage
 
 - Fix PDF view on iPhone and iPads (Safari)
 - Fix bugs during implementing theme feature
-
-# Thank you
