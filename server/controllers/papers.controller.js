@@ -351,14 +351,14 @@ export const addPaperUpvotes = async (req, res) => {
   } catch (error) {
     console.error(error);
 
-    if (error === "ER_DUP_ENTRY") {
+    if (error.code === "ER_DUP_ENTRY") {
       return res.status(409).json({
         success: false,
         message: "you have already upvoted this paper",
       });
     }
 
-    if (error === "ER_NO_REFERENCED_ROW_2") {
+    if (error.code === "ER_NO_REFERENCED_ROW_2") {
       return res.status(404).json({
         success: false,
         message: "couldn't find the paper for you to upvote for some reason",
@@ -374,7 +374,7 @@ export const addPaperUpvotes = async (req, res) => {
 export const removePaperUpvote = async (req, res) => {
   try {
     const userId = req.userId;
-    const paperId = req.params.paperId;
+    const paperId = req.params.id;
 
     await db.query(`DELETE FROM upvotes WHERE user_id = ? and paper_id = ?`, [
       userId,
@@ -396,16 +396,16 @@ export const removePaperUpvote = async (req, res) => {
 
 export const getAllUpvotes = async (req, res) => {
   try {
-    const userId = req.userId;
-
     const [allUpvotes] = await db.query(
-      `SELECT *, COUNT(*) AS upvote_count FROM upvotes WHERE user_id = ? ORDER BY created_at DESC`,
-      [userId],
+      `SELECT paper_id, COUNT(*) AS upvote_count
+   FROM upvotes
+   GROUP BY paper_id
+   ORDER BY upvote_count DESC`,
     );
 
     return res.json({ success: true, upvotes: allUpvotes });
   } catch (error) {
-    console.log(error);
+    console.error(error);
     res
       .status(500)
       .json({ success: false, message: "couldn't fetch all the upvotes " });
