@@ -62,7 +62,7 @@ export default function UpvoteButton({ paperId }) {
   return (
     <button
       onClick={OnAndOffUpvoteButton}
-      className="text-lg md:text-xl lg:text-2xl sketchy-border flex items-center justify-center gap-2 active:scale-95 transition-all mt-2 px-4 py-2 rounded-xl cursor-pointer w-full"
+      className="bg-black text-white rounded-2xl sketchy-border py-1 w-full cursor-pointer transition-all hover:bg-white hover:text-black active:scale-95 text-2xl lg:text-3xl"
     >
       {upvoted ? "Upvoted" : "Upvote"}
     </button>
