@@ -149,7 +149,7 @@ export const getPaperById = async (req, res) => {
     const { id } = req.params;
 
     const [papers] = await db.query(
-      "SELECT papers.*, users.name AS uploader_name, users.avatar_config FROM papers LEFT JOIN users ON papers.uploaded_by = users.id WHERE papers.id = ?",
+      "SELECT papers.*, users.name AS uploader_name, users.avatar_config, (SELECT COUNT(*) FROM upvotes u WHERE u.paper_id = papers_id) AS upvote count FROM papers LEFT JOIN users ON papers.uploaded_by = users.id WHERE papers.id = ?",
       [id],
     );
 
