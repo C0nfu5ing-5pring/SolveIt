@@ -384,17 +384,17 @@ export default function UploadPage() {
       <div className="w-full max-w-3xl">
         <form onSubmit={handleFormSubmit}>
           <div className="flex flex-col gap-3">
-            <h1 className="text-center text-5xl md:text-6xl lg:text-8xl">
+            <h1 className="text-center text-5xl md:text-6xl lg:text-8xl font-bold">
               Upload it!!!!!!!!
             </h1>
 
             {error && <p className="text-red-500 text-sm">{error}</p>}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+            <div className="grid grid-cols-1 sketchy-border p-5 rounded-xl sm:grid-cols-2 gap-x-6 gap-y-3">
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="country"
-                  className="text-sm md:text-base lg:text-lg"
+                  className="text-xl lg:text-2xl font-bold"
                 >
                   Country
                 </label>
@@ -420,7 +420,7 @@ export default function UploadPage() {
                   <div className="flex flex-col gap-1">
                     <label
                       htmlFor="title"
-                      className="text-sm md:text-base lg:text-lg"
+                      className="text-xl lg:text-2xl font-bold"
                     >
                       Title
                     </label>
@@ -431,7 +431,7 @@ export default function UploadPage() {
                         placeholder="Enter title"
                         value={title}
                         onChange={handleOnTitleChange}
-                        className="text-sm md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
+                        className="text-xl lg:text-2xl rounded-xl w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
                         required
                       />
                     </div>
@@ -440,7 +440,7 @@ export default function UploadPage() {
                   <div className="flex flex-col gap-1">
                     <label
                       htmlFor="exam"
-                      className="text-sm md:text-base lg:text-lg"
+                      className="text-xl lg:text-2xl font-bold"
                     >
                       Exam
                     </label>
@@ -449,7 +449,7 @@ export default function UploadPage() {
                         id="exam"
                         value={examName}
                         onChange={handleOnExamNameChange}
-                        className="text-sm md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
+                        className="text-xl lg:text-2xl w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
                         required
                       >
                         <option value="">Select Exam</option>
@@ -466,7 +466,7 @@ export default function UploadPage() {
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="state"
-                        className="text-sm md:text-base lg:text-lg"
+                        className="text-xl lg:text-2xl font-bold"
                       >
                         State
                       </label>
@@ -475,7 +475,7 @@ export default function UploadPage() {
                           id="state"
                           value={state}
                           onChange={handleOnStateChange}
-                          className="text-sm md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
+                          className="text-xl lg:text-2xl w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
                           required
                         >
                           <option value="">Select State</option>
@@ -492,7 +492,7 @@ export default function UploadPage() {
                   <div className="flex flex-col gap-1">
                     <label
                       htmlFor="class"
-                      className="text-sm md:text-base lg:text-lg"
+                      className="text-xl lg:text-2xl font-bold"
                     >
                       Class
                     </label>
@@ -502,7 +502,7 @@ export default function UploadPage() {
                         value={className}
                         onChange={handleOnClassChange}
                         required
-                        className="text-sm md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
+                        className="text-xl lg:text-2xl w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none"
                       >
                         <option value="">Select Class</option>
                         {config.classOptions.map((opt) => (
@@ -517,7 +517,7 @@ export default function UploadPage() {
                   <div className="flex flex-col gap-1">
                     <label
                       htmlFor="subject"
-                      className="text-sm md:text-base lg:text-lg"
+                      className="text-xl lg:text-2xl font-bold"
                     >
                       Subject
                     </label>
@@ -546,25 +546,25 @@ export default function UploadPage() {
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="description"
-                  className="text-sm md:text-base lg:text-lg"
+                  className="text-xl lg:text-2xl font-bold"
                 >
                   Description
                 </label>
-                <div className="sketchy-border pr-3">
+                <div className="text-sm sketchy-border rounded-xl font-bold p-5 ">
                   <textarea
                     id="description"
                     placeholder="More about whatever this is!"
                     value={description}
                     onChange={handleOnDescriptionChange}
                     rows={3}
-                    className="text-sm md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none resize-none"
+                    className=" md:text-base lg:text-lg w-full cursor-pointer px-2 py-1.5 lg:py-2 focus:outline-none resize-none"
                   />
                 </div>
               </div>
             )}
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="name" className="text-sm md:text-base lg:text-lg">
+              <label htmlFor="name" className="text-xl lg:text-2xl font-bold">
                 File
               </label>
 
