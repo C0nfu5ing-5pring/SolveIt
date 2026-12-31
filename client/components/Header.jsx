@@ -27,13 +27,17 @@ const Header = () => {
   return (
     <div className="sketchy-border py-3 px-5 rounded-xl relative ">
       <div className="flex items-center justify-between">
-        <a href="/browse" className="text-4xl lg:text-5xl">
+        <a href="/" className="text-4xl lg:text-5xl">
           Solve It
         </a>
 
         <div className="hidden md:flex items-center gap-5 ">
           {user ? (
             <>
+              <p className="text-2xl lg:text-3xl cursor-pointer transition-all hover:underline hover:underline-offset-8">
+                <Link href="/browse">Browse</Link>
+              </p>
+
               <p className="text-2xl lg:text-3xl cursor-pointer transition-all hover:underline hover:underline-offset-8">
                 <Link href="/bookmarks">Bookmarks</Link>
               </p>
@@ -43,7 +47,7 @@ const Header = () => {
               </p>
 
               <p className="text-2xl lg:text-3xl cursor-pointer transition-all hover:underline hover:underline-offset-8">
-                <Link href="/report">Report a bug</Link>
+                <Link href="/report">Report</Link>
               </p>
               <p className="text-2xl lg:text-3xl cursor-pointer transition-all hover:underline hover:underline-offset-8">
                 <Link href="/settings">Settings</Link>
@@ -103,6 +107,14 @@ const Header = () => {
         <div className="md:hidden  sketchy-border relative p-6 w-full grid grid-cols-2 gap-2 mt-3 pt-4 rounded-xl">
           {user && (
             <>
+              <Link
+                href="/browse"
+                className="text-2xl py-1"
+                onClick={() => setMenuOpen(false)}
+              >
+                Browse
+              </Link>
+
               <Link
                 href="/bookmarks"
                 className="text-2xl py-1"
