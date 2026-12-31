@@ -1,11 +1,11 @@
-# Solve it
+# Solve it v(1.0.0)
 
 SolveIt is a website that I've made as a student for students. Whenever I am preparing for any examinations, I didn't have any resources so I had to buy them or ask for notes from a friend. I wanted to change that so, I made this website. You can upload your notes, PYQs, ANY PDF related to studies FOR FREE on SolveIt.
 
 # Features
 
-- I've gone with a brutalist and a sketchy design
-- Hand drawn shapes for avatar and hand written sentences on the home page
+- I've gone with a sketchy design
+- Hand drawn shapes for avatar
 - The site is 100% responsive on small, medium and large screen devices
 - You can browse, meaning you can look at what people have uploaded on the website.
 - Browse page has a mansory layout which helps you look at many papers at a time (inspired by pinterest's layout)
@@ -15,7 +15,7 @@ SolveIt is a website that I've made as a student for students. Whenever I am pre
 - You can even download the PDF of what others have posted
 - If you click on a paper, you will be able to see that paper on the website itself without downloading it, once you click on it, you can see the many other detailes of the paper such as uploaded by, length of document in pages, size of the document, description, etc.
 - You can post your own notes too! Using the Upload page
-- Upload page consists of many many many exams, and multiple countries like India, Australia, The USA, Canada and China with multiple their competitive exams like SAT, ACT, Gaokao, QCE etc.
+- Upload page consists of many many many exams, and multiple countries like India, Australia, The USA, Canada and China with multiple their competitive exams like SAT, ACT, Gaokao, QCE etc. Rest of the World is also added in the new version
 - If the examination is state-specific, you can select the state also
 - You can report a bug if you face one on Report a Bug page
 - While reporting a bug, you can select any suitable reason and explain the issue faced by you while using the website
@@ -28,6 +28,25 @@ SolveIt is a website that I've made as a student for students. Whenever I am pre
 - Routes like /getPaperById, /my-papers, /update-email, /change-avatar, /delete-me, /change-password and many more
 - All the data is stored and managed using MariaDB on the Raspberry Pi
 - All the passwords are first encrypted and then stored in the database
+- Animations and transitions between pages are added using framer motion
+- Black, White and system themes are also available in the website
+- Reporting a bug directly sends a email to me and I receive it in my mailbox immediately so that it can be fixed ASAP. This is done using nodemailer
+- Profile view has also been added to see people's other uploaded PDFs
+- Avatars are added across the website to tell apart different users
+- You can also bookmark papers that feel important to you and view them on /bookmarks
+- Build number is mention in the home page which redirects to the github repo
+- The landing page shows top 3 recently added papers
+- Upvotes features has also been added to upvote your favourite papers
+- Upload limit is changed to 10MB
+- Domain is added (www.usesolveit.xyz)
+- You can see your upvoted papers from the settings page
+- Overall UI is revamped
+- Minor fixes like PDF view on iPad and iPhone is fixed
+- Type of the paper, year field and year filter have been removed
+- Redirect after paper delete has been added
+- Paper card UI has been improved by a large margin
+- More notifications using react-toastify haave been added across the website
+- Cards contain more details about the papers, more detail about it can be seen in /papers/:id
 
 # Screenshots
 
@@ -65,7 +84,11 @@ SolveIt is a website that I've made as a student for students. Whenever I am pre
 
 - bcrypt
 - react-toastify
+- framer-motion
+- lenis
 - react-dom
+- nodemailer
+- next-themes
 
 # AI Usage
 
