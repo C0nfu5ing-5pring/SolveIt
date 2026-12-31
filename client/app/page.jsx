@@ -105,7 +105,7 @@ export default async function Home() {
           target="_blank"
           className="text-right text-base lg:text-lg underline "
         >
-          v(0.9.0-Beta)
+          v(1.0.0)
         </Link>
       </div>
     </div>
