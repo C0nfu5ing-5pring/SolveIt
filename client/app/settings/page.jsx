@@ -11,6 +11,8 @@ import { handleAuthError } from "../../lib/handleAuthError";
 import Avatar from "../../components/Avatar";
 import AvatarBuilder from "../../components/AvatarBuilder";
 import { useTheme } from "next-themes";
+import Link from "next/link.js";
+
 function PasswordFields({ onSubmit, busy, isGuest }) {
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
@@ -373,6 +375,12 @@ const Page = () => {
                   year: "numeric",
                 })}
               </p>
+              <Link
+                href={"/upvotes"}
+                className="text-xl lg:text-2xl font-bold underline"
+              >
+                Papers upvoted by you
+              </Link>
             </div>
           </div>
         </div>
