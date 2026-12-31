@@ -19,7 +19,6 @@ export default function BrowsePage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const router = useRouter();
   const [userSearch, setUserSearch] = useState("");
-  const [error, setError] = useState(false);
 
   const filteredPapersss = papers.filter((paper) => {
     if (classFilter && paper.class !== classFilter) return false;
@@ -95,6 +94,10 @@ export default function BrowsePage() {
     );
   }
 
+  const handleOnUploadClick = () => {
+    router.push("/upload");
+  };
+
   return (
     <div className="flex flex-col gap-5 min-h-screen md:h-screen md:overflow-hidden">
       <SearchBar userSearch={userSearch} setUserSearch={setUserSearch} />
@@ -128,91 +131,110 @@ export default function BrowsePage() {
           data-lenis-prevent
           className="w-full md:flex-1 md:h-full md:overflow-y-auto md:overflow-x-hidden md:pr-2"
         >
-          <div className="columns-1 lg:columns-3 xl:columns-4 gap-4">
-            {filteredPapersss.map((paper) => {
-              const filesizeinmb = (paper.file_size / 1024 / 1024).toFixed(1);
-              const filesizeinkb = (paper.file_size / 1024).toFixed(1);
+          {filteredPapersss.length === 0 ? (
+            <div className="flex flex-col gap-5 lg:gap-10 justify-center text-center h-[70vh] items-center ">
+              <p className="text-4xl lg:text-6xl leading-7">
+                Couldn't find what you searched for
+              </p>
+              <p className="text-3xl lg:text-5xl leading-5">
+                Be the first one to upload it!
+              </p>
+              <button
+                onClick={handleOnUploadClick}
+                className="text-lg bg-dark-btn-green md:text-xl lg:text-2xl sketchy-border w-fit mx-auto bg-[#9EDC7A] hover:bg-[#70c042] px-6 py-2 rounded-xl cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Upload
+              </button>
+            </div>
+          ) : (
+            <div className="columns-1 lg:columns-3 xl:columns-4 gap-4">
+              {filteredPapersss.map((paper) => {
+                const filesizeinmb = (paper.file_size / 1024 / 1024).toFixed(1);
+                const filesizeinkb = (paper.file_size / 1024).toFixed(1);
 
-              return (
-                <div key={paper.id} className="mb-4 break-inside-avoid">
-                  <div className="sketchy-border p-4 rounded-xl w-full flex flex-col gap-2 relative">
-                    <div className="flex flex-col">
-                      <div className="px-3 sketchy-border rounded-full whitespace-nowrap w-fit">
-                        <p className="text-xl lg:text-2xl">{paper.subject}</p>
+                return (
+                  <div key={paper.id} className="mb-4 break-inside-avoid">
+                    <div className="sketchy-border p-4 rounded-xl w-full flex flex-col gap-2 relative">
+                      <div className="flex flex-col">
+                        <div className="px-3 sketchy-border rounded-full whitespace-nowrap w-fit">
+                          <p className="text-xl lg:text-2xl">{paper.subject}</p>
+                        </div>
+                        <div>
+                          <p className="text-base mt-1 lg:text-md">
+                            Class {paper.class}, {paper.exam_name}
+                          </p>
+                        </div>
                       </div>
+
                       <div>
-                        <p className="text-base mt-1 lg:text-md">
-                          Class {paper.class}, {paper.exam_name}
+                        <div>
+                          <h1 className="lg:text-3xl text-2xl">
+                            {paper.title.length > 20
+                              ? paper.title.slice(0, 20) + "..."
+                              : paper.title}
+                          </h1>
+                        </div>
+                        <div>
+                          {paper.description !== null && (
+                            <p className="text-lg">
+                              {paper.description.length > 40
+                                ? paper.description.slice(0, 40) + "..."
+                                : paper.description}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex flex-col gap-2">
+                          <button
+                            className="bg-black text-white rounded-2xl sketchy-border py-1 w-full cursor-pointer transition-all hover:bg-white hover:text-black active:scale-95"
+                            onClick={() => handlePaperClick(paper)}
+                          >
+                            <p className="mx-auto text-2xl lg:text-3xl">
+                              Open PDF
+                            </p>
+                          </button>
+                          <p className="mx-auto text-base lg:text-lg">
+                            {paper.page_count} pages,{" "}
+                            {filesizeinmb > 0.6
+                              ? filesizeinmb + " MB"
+                              : filesizeinkb + " KB"}
+                            ,{" "}
+                            {paper.download_count == 1
+                              ? paper.download_count + " download"
+                              : paper.download_count + " downloads"}
+                          </p>
+                          <hr className="mt-auto" />
+                        </div>
+                      </div>
+
+                      <div className="flex justify-between gap-2">
+                        <p className="text-sm">
+                          Uploaded by{" "}
+                          <span className="underline">
+                            {paper.uploader_name}
+                          </span>
+                        </p>
+                        <p className="text-sm">
+                          {new Date(paper.uploaded_at).toLocaleDateString(
+                            "en-GB",
+                            {
+                              day: "2-digit",
+
+                              month: "2-digit",
+
+                              year: "2-digit",
+                            },
+                          )}
                         </p>
                       </div>
-                    </div>
-
-                    <div>
-                      <div>
-                        <h1 className="lg:text-3xl text-2xl">
-                          {paper.title.length > 20
-                            ? paper.title.slice(0, 20) + "..."
-                            : paper.title}
-                        </h1>
-                      </div>
-                      <div>
-                        {paper.description !== null && (
-                          <p className="text-lg">
-                            {paper.description.length > 40
-                              ? paper.description.slice(0, 40) + "..."
-                              : paper.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="flex flex-col gap-2">
-                        <button
-                          className="bg-black text-white rounded-2xl sketchy-border py-1 w-full cursor-pointer transition-all hover:bg-white hover:text-black active:scale-95"
-                          onClick={() => handlePaperClick(paper)}
-                        >
-                          <p className="mx-auto text-2xl lg:text-3xl">
-                            Open PDF
-                          </p>
-                        </button>
-                        <p className="mx-auto text-base lg:text-lg">
-                          {paper.page_count} pages,{" "}
-                          {filesizeinmb > 0.6
-                            ? filesizeinmb + " MB"
-                            : filesizeinkb + " KB"}
-                          ,{" "}
-                          {paper.download_count == 1
-                            ? paper.download_count + " download"
-                            : paper.download_count + " downloads"}
-                        </p>
-                        <hr className="mt-auto" />
-                      </div>
-                    </div>
-
-                    <div className="flex justify-between gap-2">
-                      <p className="text-sm">
-                        Uploaded by{" "}
-                        <span className="underline">{paper.uploader_name}</span>
-                      </p>
-                      <p className="text-sm">
-                        {new Date(paper.uploaded_at).toLocaleDateString(
-                          "en-GB",
-                          {
-                            day: "2-digit",
-
-                            month: "2-digit",
-
-                            year: "2-digit",
-                          },
-                        )}
-                      </p>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </div>
