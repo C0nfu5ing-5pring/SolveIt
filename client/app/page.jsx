@@ -100,6 +100,13 @@ export default async function Home() {
             ))}
           </div>
         )}
+        <Link
+          href="https://github.com/C0nfu5ing-5pring/SolveIt"
+          target="_blank"
+          className="text-right text-base lg:text-lg underline "
+        >
+          v(0.9.0-Beta)
+        </Link>
       </div>
     </div>
   );
