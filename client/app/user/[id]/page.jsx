@@ -98,7 +98,6 @@ const UserProfileViewPage = () => {
                     </p>
                   </div>
                 </div>
-
                 <div>
                   <div>
                     <h1 className="lg:text-3xl text-2xl">

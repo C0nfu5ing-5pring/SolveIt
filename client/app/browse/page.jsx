@@ -204,6 +204,8 @@ export default function BrowsePage() {
                             {paper.download_count == 1
                               ? paper.download_count + " download"
                               : paper.download_count + " downloads"}
+                            , {paper.upvote_count}{" "}
+                            {paper.upvote_count === 1 ? "upvote" : "upvotes"}
                           </p>
                           <hr className="mt-auto" />
                         </div>

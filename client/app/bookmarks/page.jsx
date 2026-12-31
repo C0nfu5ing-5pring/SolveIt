@@ -123,10 +123,6 @@ const Page = () => {
 
                   <div className="flex justify-between gap-2">
                     <p className="text-sm">
-                      Uploaded by{" "}
-                      <span className="underline">{paper.uploader_name}</span>
-                    </p>
-                    <p className="text-sm">
                       {new Date(paper.uploaded_at).toLocaleDateString("en-GB", {
                         day: "2-digit",
 
