@@ -334,3 +334,39 @@ export const getAllBookmarks = async (req, res) => {
     });
   }
 };
+
+export const addPaperUpvotes = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const paperId = req.params.id;
+
+    await db.query(`INSERT INTO upvotes (user_id, paper_id) VALUES (?,?)`, [
+      userId,
+      paperId,
+    ]);
+
+    res
+      .status(201)
+      .json({ success: true, message: "you upvoted the paper!!!!!!!!" });
+  } catch (error) {
+    console.error(error);
+
+    if (error === "ER_DUP_ENTRY") {
+      return res.status(409).json({
+        success: false,
+        message: "you have already upvoted this paper",
+      });
+    }
+
+    if (error === "ER_NO_REFERENCED_ROW_2") {
+      return res.status(404).json({
+        success: false,
+        message: "couldn't find the paper for you to upvote for some reason",
+      });
+    }
+
+    res
+      .status(500)
+      .json({ success: false, message: "couldn't upvote for some reasong" });
+  }
+};
