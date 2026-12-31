@@ -184,7 +184,7 @@ const Page = () => {
               Describe it!
             </label>
 
-            <div className="sketchy-border">
+            <div className="sketchy-border rounded-xl">
               <textarea
                 id="description"
                 placeholder="tell me more about it"
