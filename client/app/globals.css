@@ -60,6 +60,10 @@ body {
   background-color: #171717;
 }
 
+.dark .dark-bg-hamburger {
+  background-color: white;
+}
+
 .sketchy-border {
   position: relative;
   border: none !important;

@@ -35,7 +35,7 @@ const Header = () => {
           {user ? (
             <>
               <p className="text-2xl lg:text-3xl cursor-pointer transition-all hover:underline hover:underline-offset-8">
-                <Link href="/browse">Browse</Link>
+                <Link href="/bookmarks">Bookmarks</Link>
               </p>
 
               <p className="text-2xl lg:text-3xl cursor-pointer transition-all hover:underline hover:underline-offset-8">
@@ -88,27 +88,27 @@ const Header = () => {
           aria-label="Toggle menu"
         >
           <span
-            className={`block w-6 h-0.5 bg-[#171717] transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
+            className={`block w-6 h-0.5 bg-black dark-bg-hamburger transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
           />
           <span
-            className={`block w-6 h-0.5 bg-[#171717] transition-all ${menuOpen ? "opacity-0" : ""}`}
+            className={`block w-6 h-0.5 bg-black dark-bg-hamburger transition-all ${menuOpen ? "opacity-0" : ""}`}
           />
           <span
-            className={`block w-6 h-0.5 bg-[#171717] transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
+            className={`block w-6 h-0.5 bg-black dark-bg-hamburger transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
           />
         </button>
       </div>
 
       {menuOpen && (
-        <div className="md:hidden  sketchy-border relative p-6 w-full grid grid-cols-2 gap-2 mt-3 pt-4 rounded-xl bg-[#fffef9]">
+        <div className="md:hidden  sketchy-border relative p-6 w-full grid grid-cols-2 gap-2 mt-3 pt-4 rounded-xl">
           {user && (
             <>
               <Link
-                href="/browse"
+                href="/bookmarks"
                 className="text-2xl py-1"
                 onClick={() => setMenuOpen(false)}
               >
-                Browse
+                Bookmarks
               </Link>
 
               <Link
